@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5EC8F2">
+<title>Pinta &amp; Conta</title>
+<meta name="description" content="">
+
+<!-- Fontes arredondadas (carregam sem travar a página) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&display=swap">
+
+<!-- ===================== PIXEL DA META (código base) ===================== -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1987794078590797');
+fbq('track', 'PageView');
+</script>
+<!-- ======================================================================= -->
+
+<style>
+:root{
+  --sky:#5EC8F2; --sky-d:#1C7FC4; --sky-l:#E7F7FE;
+  --peach:#FFC4A3; --peach-l:#FFF2EA;
+  --yellow:#FFD84D; --yellow-l:#FFF7D6;
+  --coral:#F2592A; --coral-d:#D4441A;
+  --green:#2FBF71;
+  --ink:#262B40; --muted:#596079; --line:#E9E3DA;
+  --card:#FFFFFF;
+  --radius:22px;
+  --shadow:0 10px 30px rgba(38,43,64,.10), 0 2px 6px rgba(38,43,64,.06);
+  --shadow-lg:0 22px 50px rgba(38,43,64,.16);
+  --font-h:'Fredoka','Nunito',system-ui,sans-serif;
+  --font-b:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font-b);color:var(--ink);background:#FFFCF7;line-height:1.55;font-size:17px;padding-bottom:84px}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--font-h);line-height:1.12;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(2.1rem,7.4vw,3.7rem);font-weight:700}
+h2{font-size:clamp(1.75rem,5.6vw,2.7rem);font-weight:700;text-align:center}
+h3{font-size:1.25rem;font-weight:600}
+p{margin:0 0 1em}
+.wrap{width:min(1120px,100% - 36px);margin-inline:auto}
+section{padding:64px 0;position:relative}
+.sub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 36px;font-size:1.08rem}
+.hidden{display:none!important}
+[hidden]{display:none!important}
+
+/* ---------- Topo ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,252,247,.92);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid rgba(0,0,0,.05)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--font-h);font-weight:700;font-size:1.3rem;color:var(--sky-d);white-space:nowrap}
+.logo svg{width:30px;height:30px;transform:rotate(-30deg)}
+.lang{display:flex;background:var(--sky-l);border-radius:999px;padding:4px;gap:2px}
+.lang button{border:0;background:transparent;font:800 .85rem var(--font-b);color:var(--sky-d);padding:7px 11px;border-radius:999px;cursor:pointer;min-width:40px}
+.lang button[aria-pressed="true"]{background:var(--sky-d);color:#fff;box-shadow:0 2px 8px rgba(28,127,196,.35)}
+.promo{background:linear-gradient(90deg,var(--coral),#FF8A3D);color:#fff;text-align:center;font-weight:800;font-size:.95rem;padding:9px 12px}
+.promo .timer{display:inline-block;background:#fff;color:var(--coral-d);border-radius:8px;padding:1px 8px;margin-left:6px;font-variant-numeric:tabular-nums;font-family:var(--font-h)}
+
+/* ---------- Botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-family:var(--font-h);font-weight:700;font-size:1.25rem;color:#fff;background:linear-gradient(180deg,#FF6E3A,var(--coral));border-radius:18px;padding:18px 30px;box-shadow:0 6px 0 var(--coral-d),0 14px 26px rgba(242,89,42,.35);transition:transform .15s ease,box-shadow .15s ease;text-align:center;width:100%;max-width:440px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--coral-d),0 18px 30px rgba(242,89,42,.4)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--coral-d),0 8px 16px rgba(242,89,42,.3)}
+.btn svg{width:24px;height:24px;flex:none}
+.micro{font-size:.88rem;color:var(--muted);margin-top:12px;display:flex;align-items:center;gap:6px}
+.micro svg{width:16px;height:16px;flex:none}
+
+/* ---------- Hero ---------- */
+.hero{padding:34px 0 56px;background:
+  radial-gradient(120px 60px at 12% 12%,rgba(255,255,255,.9),transparent 70%),
+  radial-gradient(160px 70px at 88% 22%,rgba(255,255,255,.85),transparent 70%),
+  linear-gradient(180deg,var(--sky-l) 0%,#F4FBFF 55%,#FFFCF7 100%);overflow:hidden}
+.hero-grid{display:grid;gap:30px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--yellow);color:var(--ink);font-weight:900;font-size:.85rem;border-radius:999px;padding:6px 14px;margin-bottom:14px;box-shadow:0 3px 0 #E8BC22}
+.hero h1 span{color:var(--coral);position:relative;white-space:nowrap}
+.hero h1 span::after{content:"";position:absolute;left:0;right:0;bottom:-.06em;height:.22em;background:var(--yellow);border-radius:99px;z-index:-1;opacity:.9}
+.lead{font-size:1.15rem;color:var(--muted)}
+.checks{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:9px}
+.checks li{display:flex;gap:10px;align-items:flex-start;font-weight:700}
+.checks li::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/16px no-repeat;margin-top:1px}
+.hero-art{position:relative;min-height:330px;display:flex;align-items:center;justify-content:center}
+
+/* ---------- Caixa de preço ---------- */
+.pricebox{background:#fff;border:2px dashed var(--peach);border-radius:18px;padding:14px 18px;margin:0 0 18px;max-width:440px}
+.pricebox .launch{display:inline-block;font-weight:900;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--coral-d);background:var(--peach-l);border-radius:8px;padding:3px 9px}
+.pricebox .row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:6px}
+.pricebox .old{color:var(--muted);font-weight:800;font-size:1.15rem;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--coral)}
+.pricebox .now{font-family:var(--font-h);font-weight:700;font-size:2.4rem;color:var(--ink);line-height:1}
+.pricebox .once{font-size:.9rem;color:var(--muted);font-weight:700}
+.pricebox .ends{display:block;margin-top:6px;font-weight:800;font-size:.92rem;color:var(--coral-d)}
+.pricebox .ends b{font-family:var(--font-h);font-variant-numeric:tabular-nums}
+.pricebox.expired{border-style:solid;border-color:var(--line)}
+
+/* ---------- Mockup 3D (livros em CSS) ---------- */
+.stack{position:relative;width:300px;height:330px;perspective:1100px}
+.book{position:absolute;width:170px;aspect-ratio:3/4;transform-style:preserve-3d;transition:transform .4s ease}
+.book .face{position:absolute;inset:0;border-radius:4px 12px 12px 4px;overflow:hidden;transform:translateZ(9px);box-shadow:inset 8px 0 10px -6px rgba(0,0,0,.35)}
+.book .back{position:absolute;inset:0;border-radius:4px 12px 12px 4px;background:#d9d2c6;transform:translateZ(-9px);box-shadow:var(--shadow-lg)}
+.book .pages{position:absolute;top:2%;height:96%;width:18px;left:calc(100% - 9px);background:repeating-linear-gradient(90deg,#fff 0 2px,#E6DFD3 2px 3px);transform:rotateY(90deg)}
+.book .spine{position:absolute;top:0;height:100%;width:18px;left:-9px;transform:rotateY(-90deg);border-radius:3px;filter:brightness(.8)}
+.stack .b1{left:0;top:58px;transform:rotateY(28deg) rotateZ(-6deg);z-index:1}
+.stack .b2{left:118px;top:70px;transform:rotateY(28deg) rotateZ(7deg);z-index:2}
+.stack .b3{left:52px;top:4px;transform:rotateY(24deg) translateZ(30px);z-index:3}
+.stack .count{position:absolute;right:-6px;top:-6px;z-index:5;width:92px;height:92px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;text-align:center;font-family:var(--font-h);font-weight:700;line-height:1;box-shadow:0 5px 0 #E8BC22,var(--shadow);transform:rotate(10deg)}
+.stack .count strong{font-size:2rem;display:block}
+.stack .count small{font-size:.72rem;font-weight:700;display:block;padding:0 8px}
+.crayons{position:absolute;bottom:-4px;left:-10px;z-index:6;display:flex;gap:2px;transform:rotate(-8deg)}
+.crayons svg{width:22px;height:96px}
+.float{animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+
+/* Capa gerada em CSS (some quando houver IMAGEM_CAPA) */
+.cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12% 8% 9%;color:#fff;text-align:center;background:var(--bg)}
+.cover::before{content:"";position:absolute;inset:6px;border:2px dashed rgba(255,255,255,.55);border-radius:2px 9px 9px 2px;pointer-events:none}
+.cover .brand{font-family:var(--font-h);font-weight:700;font-size:.62em;letter-spacing:.08em;text-transform:uppercase;opacity:.92}
+.cover .emoji{font-size:3.1em;line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.12))}
+.cover .name{font-family:var(--font-h);font-weight:700;font-size:1em;line-height:1.1;text-shadow:0 2px 0 rgba(0,0,0,.15);background:rgba(255,255,255,.22);border-radius:10px;padding:5px 7px}
+.cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stack .cover{font-size:21px}
+
+/* ---------- Faixa de números ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:34px}
+.stat{background:#fff;border-radius:18px;padding:14px 8px;text-align:center;box-shadow:var(--shadow)}
+.stat strong{display:block;font-family:var(--font-h);font-size:1.7rem;color:var(--sky-d);line-height:1.1}
+.stat span{font-size:.85rem;font-weight:800;color:var(--muted)}
+
+/* ---------- O que vem ---------- */
+.what{background:#fff}
+.features{display:grid;gap:16px;margin-bottom:44px}
+.feature{display:flex;gap:14px;align-items:flex-start;background:var(--peach-l);border-radius:var(--radius);padding:18px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.feature .ico{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;background:#fff;box-shadow:var(--shadow)}
+.feature h3{margin-bottom:.2em}
+.feature p{margin:0;color:var(--muted);font-size:.98rem}
+.themes-title{font-size:1.5rem;text-align:center}
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.theme{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:10px;display:flex;flex-direction:column;gap:8px}
+.theme .mini{position:relative;aspect-ratio:3/4;border-radius:4px 12px 12px 4px;overflow:hidden;box-shadow:inset 7px 0 9px -6px rgba(0,0,0,.35),0 6px 14px rgba(0,0,0,.12);font-size:15px}
+.theme .mini .cover .name{display:none}
+.theme .mini .cover .emoji{margin:auto 0}
+.theme .label{font-family:var(--font-h);font-weight:600;font-size:1rem;line-height:1.2;text-align:center;padding:0 2px}
+.theme .num{font-size:.75rem;font-weight:900;color:var(--sky-d);text-align:center;text-transform:uppercase;letter-spacing:.05em}
+
+/* ---------- Para quem ---------- */
+.who{background:linear-gradient(180deg,#FFFCF7,var(--yellow-l))}
+.who-grid{display:grid;gap:16px}
+.who-card{background:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);text-align:center}
+.who-card .ico{width:74px;height:74px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-size:2.2rem;background:var(--sky-l)}
+.who-card:nth-child(2) .ico{background:var(--peach-l)}
+.who-card:nth-child(3) .ico{background:var(--yellow-l)}
+.who-card p{color:var(--muted);margin:0}
+.reprint{margin-top:24px;display:flex;align-items:center;gap:14px;justify-content:center;background:var(--sky-d);color:#fff;border-radius:var(--radius);padding:18px 22px;font-weight:800;font-size:1.08rem;text-align:left;box-shadow:var(--shadow)}
+.reprint .ico{font-size:2rem;flex:none}
+
+/* ---------- Depoimentos ---------- */
+.reviews{background:#fff}
+.review-grid{display:grid;gap:16px}
+.review{background:var(--sky-l);border-radius:var(--radius);padding:22px;box-shadow:0 1px 0 rgba(0,0,0,.03);display:flex;flex-direction:column;gap:10px}
+.review .stars{color:#F5A400;font-size:1.25rem;letter-spacing:2px}
+.review .text{margin:0;font-size:1.02rem}
+.review .rv-who{display:flex;align-items:center;gap:10px;margin-top:auto}
+.review .avatar{width:42px;height:42px;border-radius:50%;background:var(--sky);color:#fff;display:grid;place-items:center;font-family:var(--font-h);font-weight:700}
+.review .name{font-weight:900;line-height:1.1}
+.review .city{font-size:.88rem;color:var(--muted)}
+.review.empty{background:#fff;border:2px dashed #C9D3DF}
+.review.empty .ph{color:#8A94A8;font-weight:800;font-size:.85rem;letter-spacing:.05em}
+
+/* ---------- Oferta ---------- */
+.offer{background:linear-gradient(180deg,var(--sky-l),#FFFCF7)}
+.offer-card{background:#fff;border-radius:28px;box-shadow:var(--shadow-lg);padding:26px 20px;display:grid;gap:24px;max-width:960px;margin:0 auto;border:3px solid var(--yellow);position:relative}
+.offer-card .tag{position:absolute;top:-17px;left:50%;transform:translateX(-50%);background:var(--yellow);color:var(--ink);font-family:var(--font-h);font-weight:700;border-radius:999px;padding:5px 18px;white-space:nowrap;box-shadow:0 3px 0 #E8BC22;z-index:10}
+.offer-art{display:flex;justify-content:center}
+.offer-art .stack{transform:scale(.82);transform-origin:center;margin:-24px 0}
+.included{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}
+.included li{display:flex;gap:10px;font-weight:700}
+.included li::before{content:"✏️";flex:none}
+.offer .btn{max-width:none}
+.trust{display:grid;gap:12px;margin-top:18px}
+.trust-item{display:flex;gap:12px;align-items:center;background:#F7F9FC;border-radius:16px;padding:12px 14px}
+.trust-item svg{width:46px;height:46px;flex:none}
+.trust-item strong{display:block;line-height:1.2}
+.trust-item span{font-size:.9rem;color:var(--muted)}
+
+/* ---------- FAQ ---------- */
+.faq-list{max-width:760px;margin:0 auto;display:grid;gap:12px}
+.faq-list details{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:0 20px}
+.faq-list summary{cursor:pointer;list-style:none;font-family:var(--font-h);font-weight:600;font-size:1.12rem;padding:18px 34px 18px 0;position:relative}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--sky-l);color:var(--sky-d);display:grid;place-items:center;font-size:1.3rem;font-weight:700;transition:transform .2s}
+.faq-list details[open] summary::after{content:"–"}
+.faq-list details p{color:var(--muted);padding-bottom:18px;margin:0}
+.faq-cta{text-align:center;margin-top:36px;display:flex;flex-direction:column;align-items:center}
+
+/* ---------- Rodapé ---------- */
+footer{background:var(--ink);color:#C9CDDA;text-align:center;padding:34px 0 30px;font-size:.9rem}
+footer .logo{justify-content:center;color:#fff;margin-bottom:8px}
+footer p{margin:.3em 0}
+
+/* Botão fixo no celular */
+.sticky-buy{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;box-shadow:0 -8px 24px rgba(38,43,64,.14);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .3s ease}
+.sticky-buy.show{transform:none}
+.sticky-buy .sp{line-height:1.1;flex:none}
+.sticky-buy .sp s{display:block;font-size:.8rem;color:var(--muted);font-weight:700}
+.sticky-buy .sp b{font-family:var(--font-h);font-size:1.45rem}
+.sticky-buy .btn{padding:13px 16px;font-size:1.08rem;box-shadow:0 4px 0 var(--coral-d)}
+
+/* ---------- Telas maiores ---------- */
+@media (min-width:640px){
+  .themes{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .features{grid-template-columns:1fr 1fr}
+  .who-grid,.review-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .trust{grid-template-columns:1fr 1fr}
+}
+@media (min-width:900px){
+  body{padding-bottom:0}
+  section{padding:88px 0}
+  .hero{padding:56px 0 80px}
+  .hero-grid{grid-template-columns:1.08fr .92fr;gap:40px}
+  .hero-art{min-height:430px}
+  .hero-art .stack{transform:scale(1.22)}
+  .themes{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+  .features{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .feature{flex-direction:column}
+  .offer-card{grid-template-columns:.9fr 1.1fr;padding:44px;align-items:center}
+  .offer-art .stack{transform:scale(1);margin:0}
+  .sticky-buy{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1987794078590797&ev=PageView&noscript=1"></noscript>
+
+<!-- Ícone de lápis de cor reutilizável -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="crayon" viewBox="0 0 24 100">
+      <path d="M12 0 L20 22 H4 Z" fill="currentColor"/>
+      <path d="M12 0 L15 9 H9 Z" fill="#000" opacity=".25"/>
+      <rect x="4" y="22" width="16" height="74" rx="3" fill="currentColor"/>
+      <rect x="4" y="34" width="16" height="44" fill="#fff" opacity=".35"/>
+      <rect x="4" y="40" width="16" height="3" fill="#000" opacity=".15"/>
+      <rect x="4" y="69" width="16" height="3" fill="#000" opacity=".15"/>
+    </symbol>
+    <symbol id="cart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h3l2.6 12.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2L21.5 8H6.4"/></g></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="10.5" width="16" height="11" rx="3"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></g></symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="#inicio">
+      <svg style="color:var(--coral)"><use href="#crayon"/></svg>
+      <span data-i18n="brand"></span>
+    </a>
+    <div class="lang" role="group" data-i18n-aria="langLabel">
+      <button type="button" data-lang="pt">PT</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="es">ES</button>
+    </div>
+  </div>
+</header>
+
+<!-- Faixa da contagem: some sozinha quando o preço de lançamento acaba -->
+<div class="promo" id="promo">
+  <span data-i18n="promoText"></span> <span class="timer" data-timer>15:00</span>
+</div>
+
+<main>
+  <!-- 1. TOPO -->
+  <section class="hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="pill" data-i18n="heroBadge"></span>
+        <h1 data-i18n-html="heroTitle"></h1>
+        <p class="lead" data-i18n="heroSub"></p>
+        <ul class="checks" data-list="heroBullets"></ul>
+        <div data-pricebox></div>
+        <a class="btn buy" href="#oferta"><svg><use href="#cart"/></svg><span data-i18n="ctaHero"></span></a>
+        <p class="micro"><svg><use href="#lock"/></svg><span data-i18n="ctaMicro"></span></p>
+      </div>
+      <!-- IMAGEM_MOCKUP: o mockup entra aqui (configure em IMAGENS.mockup no script) -->
+      <div class="hero-art" id="heroArt"></div>
+    </div>
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><strong>20</strong><span data-i18n="statBooks"></span></div>
+        <div class="stat"><strong>400</strong><span data-i18n="statDrawings"></span></div>
+        <div class="stat"><strong>PDF</strong><span data-i18n="statPdf"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. O QUE VEM -->
+  <section class="what" id="colecao">
+    <div class="wrap">
+      <h2 data-i18n="whatTitle"></h2>
+      <p class="sub" data-i18n="whatSub"></p>
+      <div class="features" id="features"></div>
+      <h3 class="themes-title" data-i18n="themesTitle"></h3>
+      <p class="sub" data-i18n="themesSub"></p>
+      <div class="themes" id="themes"></div>
+    </div>
+  </section>
+
+  <!-- 3. PARA QUEM É -->
+  <section class="who" id="para-quem">
+    <div class="wrap">
+      <h2 data-i18n="whoTitle"></h2>
+      <p class="sub" data-i18n="whoSub"></p>
+      <div class="who-grid" id="whoGrid"></div>
+      <div class="reprint"><span class="ico" aria-hidden="true">🖨️</span><span data-i18n="reprint"></span></div>
+    </div>
+  </section>
+
+  <!-- 4. DEPOIMENTOS (preencha o array DEPOIMENTOS no script) -->
+  <section class="reviews" id="depoimentos">
+    <div class="wrap">
+      <h2 data-i18n="reviewsTitle"></h2>
+      <p class="sub" data-i18n="reviewsSub"></p>
+      <div class="review-grid" id="reviewGrid"></div>
+    </div>
+  </section>
+
+  <!-- 5. OFERTA -->
+  <section class="offer" id="oferta">
+    <div class="wrap">
+      <h2 data-i18n="offerTitle"></h2>
+      <p class="sub" data-i18n="offerSub"></p>
+      <div class="offer-card">
+        <span class="tag" data-i18n="offerTag"></span>
+        <div class="offer-art" id="offerArt"></div>
+        <div>
+          <h3 data-i18n="productName"></h3>
+          <ul class="included" data-list="included"></ul>
+          <div data-pricebox></div>
+          <a class="btn buy" href="#"><svg><use href="#cart"/></svg><span data-i18n="ctaOffer"></span></a>
+          <div class="trust">
+            <div class="trust-item">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#FFD84D"/><circle cx="24" cy="24" r="17" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/><text x="24" y="29" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="15" fill="#262B40">7</text></svg>
+              <div><strong data-i18n="guaranteeTitle"></strong><span data-i18n="guaranteeText"></span></div>
+            </div>
+            <div class="trust-item">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l17 6v13c0 11-7.4 19.6-17 23C14.4 41.6 7 33 7 22V9z" fill="#2FBF71"/><path d="M16 24l6 6 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div><strong data-i18n="secureTitle"></strong><span data-i18n="secureText"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PERGUNTAS FREQUENTES -->
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <h2 data-i18n="faqTitle"></h2>
+      <p class="sub" data-i18n="faqSub"></p>
+      <div class="faq-list" id="faqList"></div>
+      <div class="faq-cta">
+        <div data-pricebox></div>
+        <a class="btn buy" href="#"><svg><use href="#cart"/></svg><span data-i18n="ctaFinal"></span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 7. RODAPÉ -->
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#inicio"><svg style="color:var(--yellow)"><use href="#crayon"/></svg><span data-i18n="brand"></span></a>
+    <p data-i18n="footerDigital"></p>
+    <p data-i18n="footerRights"></p>
+  </div>
+</footer>
+
+<!-- Botão de compra fixo no celular -->
+<div class="sticky-buy" id="stickyBuy">
+  <div class="sp"><s data-sticky-old></s><b data-sticky-now></b></div>
+  <a class="btn buy" href="#"><span data-i18n="ctaSticky"></span></a>
+</div>
+
+<script>
+/* =====================================================================
+   CONFIGURAÇÃO — troque só o que está em MAIÚSCULAS
+   ===================================================================== */
+
+/* VALOR_CHEIO: preço normal (sem desconto) de cada idioma, em número.
+   Ex.: pt: 47  ·  en: 19.90  ·  es: 19.90
+   Enquanto estiver null, a página mostra o texto "VALOR_CHEIO" no lugar do preço riscado. */
+var VALOR_CHEIO = { pt: null, en: null, es: null };
+
+var CONFIG = {
+  pixelId: '1987794078590797',
+  offerMinutes: 15,                 // duração do preço de lançamento
+  storageKey: 'pc_oferta_inicio',   // onde o horário de início fica guardado (localStorage)
+  langs: {
+    pt: { locale: 'pt-BR', htmlLang: 'pt-BR', currency: 'BRL', symbol: 'R$',  offer: 27,   full: VALOR_CHEIO.pt,
+          checkout: 'LINK_CHECKOUT_PT', checkoutFull: 'LINK_PRECO_CHEIO_PT' },
+    en: { locale: 'en-US', htmlLang: 'en',    currency: 'USD', symbol: 'US$', offer: 9.90, full: VALOR_CHEIO.en,
+          checkout: 'LINK_CHECKOUT_EN', checkoutFull: 'LINK_PRECO_CHEIO_EN' },
+    es: { locale: 'es-MX', htmlLang: 'es',    currency: 'USD', symbol: 'US$', offer: 9.90, full: VALOR_CHEIO.es,
+          checkout: 'LINK_CHECKOUT_ES', checkoutFull: 'LINK_PRECO_CHEIO_ES' }
+  }
+};
+
+/* IMAGENS — deixe '' para usar os livros desenhados em CSS.
+   IMAGEM_MOCKUP: imagem do mockup da coleção (PNG/WebP com fundo transparente fica melhor).
+   IMAGEM_CAPA_01 ... IMAGEM_CAPA_20: capa de cada livro, no campo "img" de cada tema abaixo (proporção 3:4). */
+var IMAGENS = {
+  mockup: '' // IMAGEM_MOCKUP  ex.: 'img/mockup.webp'
+};
+
+/* Os 20 temas (troque nomes, emojis e cores para bater com os livros reais) */
+var TEMAS = [
+  { img: '' /* IMAGEM_CAPA_01 */, emoji: '🐄', bg: 'linear-gradient(160deg,#7BD389,#3FA866)', pt: 'Fazenda Feliz',          en: 'Happy Farm',          es: 'Granja Feliz' },
+  { img: '' /* IMAGEM_CAPA_02 */, emoji: '🐠', bg: 'linear-gradient(160deg,#5EC8F2,#2476C9)', pt: 'Fundo do Mar',           en: 'Under the Sea',       es: 'Fondo del Mar' },
+  { img: '' /* IMAGEM_CAPA_03 */, emoji: '🦕', bg: 'linear-gradient(160deg,#A8D86E,#5E9E3A)', pt: 'Dinossauros Amigos',     en: 'Friendly Dinosaurs',  es: 'Dinosaurios Amigos' },
+  { img: '' /* IMAGEM_CAPA_04 */, emoji: '🚀', bg: 'linear-gradient(160deg,#6C6FE0,#2E2F8F)', pt: 'Aventura no Espaço',     en: 'Space Adventure',     es: 'Aventura en el Espacio' },
+  { img: '' /* IMAGEM_CAPA_05 */, emoji: '🎄', bg: 'linear-gradient(160deg,#F25C5C,#B8262E)', pt: 'Natal Mágico',           en: 'Magical Christmas',   es: 'Navidad Mágica' },
+  { img: '' /* IMAGEM_CAPA_06 */, emoji: '🦄', bg: 'linear-gradient(160deg,#F7A1D8,#B56CE0)', pt: 'Unicórnios e Fadas',     en: 'Unicorns & Fairies',  es: 'Unicornios y Hadas' },
+  { img: '' /* IMAGEM_CAPA_07 */, emoji: '🦁', bg: 'linear-gradient(160deg,#FFC14D,#E58A1F)', pt: 'Safári na Selva',        en: 'Jungle Safari',       es: 'Safari en la Selva' },
+  { img: '' /* IMAGEM_CAPA_08 */, emoji: '👑', bg: 'linear-gradient(160deg,#FF9EC0,#E0577F)', pt: 'Princesas e Castelos',   en: 'Princesses & Castles',es: 'Princesas y Castillos' },
+  { img: '' /* IMAGEM_CAPA_09 */, emoji: '🦸', bg: 'linear-gradient(160deg,#4F8DF5,#D93A3A)', pt: 'Super-Heróis Mirins',    en: 'Little Superheroes',  es: 'Pequeños Superhéroes' },
+  { img: '' /* IMAGEM_CAPA_10 */, emoji: '🚒', bg: 'linear-gradient(160deg,#FF8A5B,#D9442B)', pt: 'Carros e Caminhões',     en: 'Cars & Trucks',       es: 'Autos y Camiones' },
+  { img: '' /* IMAGEM_CAPA_11 */, emoji: '🦜', bg: 'linear-gradient(160deg,#3CC6B4,#1B7F86)', pt: 'Piratas e Tesouros',     en: 'Pirates & Treasure',  es: 'Piratas y Tesoros' },
+  { img: '' /* IMAGEM_CAPA_12 */, emoji: '🐶', bg: 'linear-gradient(160deg,#FFB38A,#E5794D)', pt: 'Bichinhos de Estimação', en: 'Pet Friends',         es: 'Mascotas Amigas' },
+  { img: '' /* IMAGEM_CAPA_13 */, emoji: '🎂', bg: 'linear-gradient(160deg,#FFD84D,#F29A2E)', pt: 'Festa de Aniversário',   en: 'Birthday Party',      es: 'Fiesta de Cumpleaños' },
+  { img: '' /* IMAGEM_CAPA_14 */, emoji: '🍄', bg: 'linear-gradient(160deg,#8FD07A,#3E8E5A)', pt: 'Floresta Encantada',     en: 'Enchanted Forest',    es: 'Bosque Encantado' },
+  { img: '' /* IMAGEM_CAPA_15 */, emoji: '🩺', bg: 'linear-gradient(160deg,#6FD3F0,#3A8FD9)', pt: 'Quando Eu Crescer',      en: 'When I Grow Up',      es: 'Cuando Sea Grande' },
+  { img: '' /* IMAGEM_CAPA_16 */, emoji: '🌦️', bg: 'linear-gradient(160deg,#9ED6F7,#F7B267)', pt: 'Estações do Ano',        en: 'Four Seasons',        es: 'Estaciones del Año' },
+  { img: '' /* IMAGEM_CAPA_17 */, emoji: '🐞', bg: 'linear-gradient(160deg,#B6E36B,#E8573F)', pt: 'Jardim dos Insetos',     en: 'Bug Garden',          es: 'Jardín de Insectos' },
+  { img: '' /* IMAGEM_CAPA_18 */, emoji: '🐉', bg: 'linear-gradient(160deg,#5FD39A,#2A8F6B)', pt: 'Dragões Bonzinhos',      en: 'Gentle Dragons',      es: 'Dragones Buenos' },
+  { img: '' /* IMAGEM_CAPA_19 */, emoji: '🎪', bg: 'linear-gradient(160deg,#FF7B7B,#FFC14D)', pt: 'Circo Divertido',        en: 'Fun Circus',          es: 'Circo Divertido' },
+  { img: '' /* IMAGEM_CAPA_20 */, emoji: '🌙', bg: 'linear-gradient(160deg,#7C83E8,#3B3F8F)', pt: 'Hora de Dormir',         en: 'Bedtime Stories',     es: 'Hora de Dormir' }
+];
+
+/* =====================================================================
+   DEPOIMENTOS — PREENCHER COM DEPOIMENTO REAL
+   Use só depoimentos de clientes reais, com autorização. Não invente nomes, notas nem textos.
+   NOTA vai de 1 a 5. Enquanto os 3 estiverem vazios, a seção fica escondida no site publicado
+   (aparece só ao abrir o arquivo no computador ou com ?preview=1 no fim do link).
+   ===================================================================== */
+var DEPOIMENTOS = [
+  { NOME: '', CIDADE: '', NOTA: null, TEXTO: '' }, // PREENCHER COM DEPOIMENTO REAL
+  { NOME: '', CIDADE: '', NOTA: null, TEXTO: '' }, // PREENCHER COM DEPOIMENTO REAL
+  { NOME: '', CIDADE: '', NOTA: null, TEXTO: '' }  // PREENCHER COM DEPOIMENTO REAL
+];
+
+/* =====================================================================
+   TEXTOS (todos os textos da página ficam aqui)
+   ===================================================================== */
+var T = {
+  pt: {
+    docTitle: 'Coleção Pinta & Conta: 20 livros de colorir com histórias (3 a 8 anos)',
+    metaDesc: '20 livros de colorir com histórias para crianças de 3 a 8 anos. 400 desenhos em PDF para imprimir em casa quantas vezes quiser.',
+    langLabel: 'Escolher idioma',
+    brand: 'Pinta & Conta',
+    productName: 'Coleção Pinta & Conta',
+    promoText: '🎉 Preço de lançamento termina em',
+    heroBadge: '🖍️ Para crianças de 3 a 8 anos',
+    heroTitle: '20 livros de colorir que contam <span>histórias</span>',
+    heroSub: '400 desenhos de traço grosso em PDF para imprimir em casa. Cada página traz uma frase da história, para a criança pintar enquanto a história acontece.',
+    heroBullets: ['20 temas que as crianças amam', '400 desenhos prontos para imprimir', 'Imprima quantas vezes quiser'],
+    ctaHero: 'Quero a coleção',
+    ctaMicro: 'Pagamento seguro · Arquivo em PDF, sem envio físico',
+    ctaOffer: 'Quero a coleção completa',
+    ctaFinal: 'Garantir a coleção agora',
+    ctaSticky: 'Comprar agora',
+    launch: 'Preço de lançamento',
+    fullLabel: 'Preço da coleção',
+    oneTime: 'pagamento único',
+    endsIn: 'Termina em',
+    statBooks: 'livros', statDrawings: 'desenhos', statPdf: 'para imprimir',
+    whatTitle: 'O que vem na coleção',
+    whatSub: '20 livros, cada um com um tema e uma história do começo ao fim.',
+    features: [
+      { ico: '📚', t: 'Capa colorida', d: 'Cada livro tem sua capa colorida, para a criança montar o próprio livrinho.' },
+      { ico: '🖍️', t: '20 desenhos por livro', d: 'Traço grosso e bem definido, fácil de pintar para mãozinhas pequenas.' },
+      { ico: '💬', t: 'Uma frase da história em cada página', d: 'Enquanto pinta, a criança acompanha a história do começo ao fim.' },
+      { ico: '🏅', t: 'Certificado de pequeno artista', d: 'Para comemorar cada livro terminado.' }
+    ],
+    themesTitle: 'Os 20 temas',
+    themesSub: 'Do fundo do mar ao espaço: uma aventura nova para cada dia.',
+    bookN: 'Livro',
+    whoTitle: 'Para quem é',
+    whoSub: 'Para quem quer um momento criativo e sem telas com as crianças de 3 a 8 anos.',
+    who: [
+      { ico: '👨‍👩‍👧', t: 'Pais', d: 'Uma atividade calma para fazer junto, contar a história e pendurar o desenho na geladeira.' },
+      { ico: '👵', t: 'Avós', d: 'Atividade pronta para quando os netos chegam: é só imprimir e entregar os lápis.' },
+      { ico: '🍎', t: 'Professores', d: 'Material para a sala: imprima uma folha para cada aluno e conte a história junto com a turma.' }
+    ],
+    reprint: 'Comprou uma vez, imprime quantas vezes quiser. Acabou a folha? É só imprimir de novo.',
+    reviewsTitle: 'O que dizem as famílias',
+    reviewsSub: 'Depoimentos de quem já pintou com a coleção.',
+    reviewPh: { name: 'NOME', city: 'CIDADE', rating: 'NOTA', text: 'TEXTO' },
+    offerTitle: 'Leve a coleção completa',
+    offerSub: 'Tudo o que você precisa para muitas tardes de pintura e histórias.',
+    offerTag: '⭐ Coleção completa',
+    included: ['20 livros de colorir com histórias', '400 desenhos de traço grosso', 'Capa colorida em cada livro', 'Uma frase da história em cada página', 'Certificado de pequeno artista', 'Arquivos em PDF para imprimir quantas vezes quiser'],
+    guaranteeTitle: 'Garantia de 7 dias',
+    guaranteeText: 'Não gostou? Devolvemos 100% do valor.',
+    secureTitle: 'Compra segura',
+    secureText: 'Pagamento processado pela plataforma de checkout.',
+    faqTitle: 'Perguntas frequentes',
+    faqSub: 'Ficou com alguma dúvida? A resposta provavelmente está aqui.',
+    faq: [
+      { q: 'Como recebo a coleção?', a: 'Logo após a confirmação do pagamento, você recebe por e-mail o acesso para baixar os 20 livros em PDF. Não há envio físico.' },
+      { q: 'Como imprimo?', a: 'Em qualquer impressora de casa, em papel A4 ou carta. Se preferir, leve os arquivos a uma papelaria ou copiadora.' },
+      { q: 'Posso imprimir mais de uma vez?', a: 'Sim. Os arquivos ficam com você: imprima quantas vezes quiser, para seus filhos, netos ou alunos.' },
+      { q: 'E se eu não gostar?', a: 'Você tem 7 dias de garantia. Se não gostar, peça o reembolso dentro desse prazo e devolvemos todo o valor pago.' }
+    ],
+    footerDigital: 'Produto digital: arquivos em PDF para imprimir. Nenhum item físico é enviado.',
+    footerRights: '© {year} Pinta & Conta. Todos os direitos reservados.'
+  },
+
+  en: {
+    docTitle: 'Color & Tell Collection: 20 story coloring books (ages 3 to 8)',
+    metaDesc: '20 story coloring books for kids ages 3 to 8. 400 printable PDF drawings you can print at home as many times as you like.',
+    langLabel: 'Choose language',
+    brand: 'Color & Tell',
+    productName: 'Color & Tell Collection',
+    promoText: '🎉 Launch price ends in',
+    heroBadge: '🖍️ For kids ages 3 to 8',
+    heroTitle: '20 coloring books that tell <span>stories</span>',
+    heroSub: '400 bold-line drawings in printable PDF. Every page has one line of the story, so kids color while the story unfolds.',
+    heroBullets: ['20 themes kids love', '400 drawings ready to print', 'Print as many times as you like'],
+    ctaHero: 'Get the collection',
+    ctaMicro: 'Secure checkout · PDF files, nothing shipped',
+    ctaOffer: 'Get the full collection',
+    ctaFinal: 'Get the collection now',
+    ctaSticky: 'Buy now',
+    launch: 'Launch price',
+    fullLabel: 'Collection price',
+    oneTime: 'one-time payment',
+    endsIn: 'Ends in',
+    statBooks: 'books', statDrawings: 'drawings', statPdf: 'printable',
+    whatTitle: "What's inside",
+    whatSub: '20 books, each with its own theme and a story from start to finish.',
+    features: [
+      { ico: '📚', t: 'Colorful cover', d: 'Every book has its own colorful cover, so kids can put together their own little book.' },
+      { ico: '🖍️', t: '20 drawings per book', d: 'Bold, clear lines that are easy to color for small hands.' },
+      { ico: '💬', t: 'One line of the story on every page', d: 'Kids follow the story from beginning to end as they color.' },
+      { ico: '🏅', t: 'Little Artist certificate', d: 'To celebrate every finished book.' }
+    ],
+    themesTitle: 'The 20 themes',
+    themesSub: 'From under the sea to outer space: a new adventure every day.',
+    bookN: 'Book',
+    whoTitle: "Who it's for",
+    whoSub: 'For anyone who wants a creative, screen-free moment with kids ages 3 to 8.',
+    who: [
+      { ico: '👨‍👩‍👧', t: 'Parents', d: 'A calm activity to do together: read the story and hang the drawing on the fridge.' },
+      { ico: '👵', t: 'Grandparents', d: 'A ready-made activity for when the grandkids visit: just print and hand over the crayons.' },
+      { ico: '🍎', t: 'Teachers', d: 'Classroom-ready: print one page per student and tell the story together.' }
+    ],
+    reprint: 'Buy once, print as many times as you like. Out of pages? Just print again.',
+    reviewsTitle: 'What families say',
+    reviewsSub: 'Reviews from people who have colored with the collection.',
+    reviewPh: { name: 'NAME', city: 'CITY', rating: 'RATING', text: 'TEXT' },
+    offerTitle: 'Get the full collection',
+    offerSub: 'Everything you need for many afternoons of coloring and stories.',
+    offerTag: '⭐ Full collection',
+    included: ['20 story coloring books', '400 bold-line drawings', 'A colorful cover for every book', 'One line of the story on every page', 'Little Artist certificate', 'PDF files you can print as many times as you like'],
+    guaranteeTitle: '7-day guarantee',
+    guaranteeText: "Not happy? We'll refund 100% of your money.",
+    secureTitle: 'Secure checkout',
+    secureText: 'Payment handled by the checkout platform.',
+    faqTitle: 'Frequently asked questions',
+    faqSub: 'Have a question? The answer is probably here.',
+    faq: [
+      { q: 'How do I get the collection?', a: 'Right after your payment is confirmed, you get an email with access to download all 20 books as PDF files. Nothing is shipped.' },
+      { q: 'How do I print it?', a: 'On any home printer, on Letter or A4 paper. You can also take the files to a print shop.' },
+      { q: 'Can I print more than once?', a: 'Yes. The files are yours to keep: print as many times as you like for your kids, grandkids or students.' },
+      { q: "What if I don't like it?", a: "You have a 7-day guarantee. If you're not happy, ask for a refund within that time and we'll return the full amount." }
+    ],
+    footerDigital: 'Digital product: printable PDF files. No physical item is shipped.',
+    footerRights: '© {year} Color & Tell. All rights reserved.'
+  },
+
+  es: {
+    docTitle: 'Colección Pinta y Cuenta: 20 libros para colorear con cuentos (3 a 8 años)',
+    metaDesc: '20 libros para colorear con cuentos para niños de 3 a 8 años. 400 dibujos en PDF para imprimir en casa todas las veces que quieras.',
+    langLabel: 'Elegir idioma',
+    brand: 'Pinta y Cuenta',
+    productName: 'Colección Pinta y Cuenta',
+    promoText: '🎉 El precio de lanzamiento termina en',
+    heroBadge: '🖍️ Para niños de 3 a 8 años',
+    heroTitle: '20 libros para colorear que cuentan <span>historias</span>',
+    heroSub: '400 dibujos de trazo grueso en PDF para imprimir en casa. Cada página trae una frase del cuento, para que el niño pinte mientras la historia avanza.',
+    heroBullets: ['20 temas que a los niños les encantan', '400 dibujos listos para imprimir', 'Imprime todas las veces que quieras'],
+    ctaHero: 'Quiero la colección',
+    ctaMicro: 'Pago seguro · Archivos PDF, sin envío físico',
+    ctaOffer: 'Quiero la colección completa',
+    ctaFinal: 'Obtener la colección ahora',
+    ctaSticky: 'Comprar ahora',
+    launch: 'Precio de lanzamiento',
+    fullLabel: 'Precio de la colección',
+    oneTime: 'pago único',
+    endsIn: 'Termina en',
+    statBooks: 'libros', statDrawings: 'dibujos', statPdf: 'para imprimir',
+    whatTitle: 'Qué incluye la colección',
+    whatSub: '20 libros, cada uno con un tema y un cuento de principio a fin.',
+    features: [
+      { ico: '📚', t: 'Portada a color', d: 'Cada libro tiene su portada a color, para que el niño arme su propio librito.' },
+      { ico: '🖍️', t: '20 dibujos por libro', d: 'Trazo grueso y bien definido, fácil de pintar para manos pequeñas.' },
+      { ico: '💬', t: 'Una frase del cuento en cada página', d: 'Mientras pinta, el niño sigue la historia de principio a fin.' },
+      { ico: '🏅', t: 'Certificado de pequeño artista', d: 'Para celebrar cada libro terminado.' }
+    ],
+    themesTitle: 'Los 20 temas',
+    themesSub: 'Del fondo del mar al espacio: una aventura nueva para cada día.',
+    bookN: 'Libro',
+    whoTitle: 'Para quién es',
+    whoSub: 'Para quien quiere un momento creativo y sin pantallas con niños de 3 a 8 años.',
+    who: [
+      { ico: '👨‍👩‍👧', t: 'Padres', d: 'Una actividad tranquila para hacer juntos, leer el cuento y pegar el dibujo en la nevera.' },
+      { ico: '👵', t: 'Abuelos', d: 'Una actividad lista para cuando llegan los nietos: solo imprime y entrega los lápices.' },
+      { ico: '🍎', t: 'Maestros', d: 'Material para el aula: imprime una hoja por alumno y cuenten la historia juntos.' }
+    ],
+    reprint: 'Compras una vez e imprimes todas las veces que quieras. ¿Se acabó la hoja? Imprímela otra vez.',
+    reviewsTitle: 'Lo que dicen las familias',
+    reviewsSub: 'Opiniones de quienes ya pintaron con la colección.',
+    reviewPh: { name: 'NOMBRE', city: 'CIUDAD', rating: 'NOTA', text: 'TEXTO' },
+    offerTitle: 'Llévate la colección completa',
+    offerSub: 'Todo lo que necesitas para muchas tardes de colorear y cuentos.',
+    offerTag: '⭐ Colección completa',
+    included: ['20 libros para colorear con cuentos', '400 dibujos de trazo grueso', 'Portada a color en cada libro', 'Una frase del cuento en cada página', 'Certificado de pequeño artista', 'Archivos PDF para imprimir todas las veces que quieras'],
+    guaranteeTitle: 'Garantía de 7 días',
+    guaranteeText: '¿No te gustó? Te devolvemos el 100% del dinero.',
+    secureTitle: 'Compra segura',
+    secureText: 'El pago lo procesa la plataforma de pago.',
+    faqTitle: 'Preguntas frecuentes',
+    faqSub: '¿Tienes alguna duda? Seguro la respuesta está aquí.',
+    faq: [
+      { q: '¿Cómo recibo la colección?', a: 'Apenas se confirma el pago, recibes un correo con el acceso para descargar los 20 libros en PDF. No hay envío físico.' },
+      { q: '¿Cómo lo imprimo?', a: 'En cualquier impresora de casa, en papel carta o A4. También puedes llevar los archivos a una copistería.' },
+      { q: '¿Puedo imprimir más de una vez?', a: 'Sí. Los archivos son tuyos: imprime todas las veces que quieras, para tus hijos, nietos o alumnos.' },
+      { q: '¿Y si no me gusta?', a: 'Tienes 7 días de garantía. Si no te gusta, pide el reembolso dentro de ese plazo y te devolvemos todo el dinero.' }
+    ],
+    footerDigital: 'Producto digital: archivos PDF para imprimir. No se envía ningún artículo físico.',
+    footerRights: '© {year} Pinta y Cuenta. Todos los derechos reservados.'
+  }
+};
+
+/* =====================================================================
+   LÓGICA (não precisa mexer daqui para baixo)
+   ===================================================================== */
+(function () {
+  'use strict';
+  var SUPPORTED = ['pt', 'en', 'es'];
+  var params = new URLSearchParams(location.search);
+  var lang = 'en';
+  var viewContentSent = false;
+  var timerId = null;
+
+  /* ---------- Armazenamento seguro (modo anônimo pode bloquear) ---------- */
+  var mem = {};
+  function store(k, v) {
+    try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }
+    catch (e) { if (v === undefined) return mem[k] || null; mem[k] = v; }
+    return null;
+  }
+
+  /* ---------- Idioma: navegador + fuso, sem pedir localização ---------- */
+  var TZ_PT = /^America\/(Sao_Paulo|Fortaleza|Recife|Bahia|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Araguaina|Maceio|Noronha|Santarem|Eirunepe)$|^Europe\/Lisbon$|^Atlantic\/(Azores|Madeira)$/;
+  var TZ_ES = /^America\/(Mexico_City|Cancun|Merida|Monterrey|Chihuahua|Hermosillo|Mazatlan|Tijuana|Bogota|Lima|Santiago|Buenos_Aires|Argentina\/.*|Caracas|Montevideo|Asuncion|La_Paz|Guayaquil|Panama|Costa_Rica|Guatemala|Tegucigalpa|Managua|El_Salvador|Santo_Domingo|Havana|Puerto_Rico)$|^Europe\/Madrid$|^Atlantic\/Canary$|^Africa\/Ceuta$/;
+
+  function detectLang() {
+    var q = (params.get('lang') || '').toLowerCase();
+    if (SUPPORTED.indexOf(q) > -1) return q;                 // ?lang=pt|en|es (útil para anúncios)
+    var saved = store('pc_lang');
+    if (SUPPORTED.indexOf(saved) > -1) return saved;         // escolha manual anterior
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    var first = String(list[0] || '').toLowerCase().slice(0, 2);
+    if (SUPPORTED.indexOf(first) > -1) return first;         // idioma principal do navegador
+    if (!first) {                                            // navegador sem idioma: usa o fuso
+      var tz = '';
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+      if (TZ_PT.test(tz)) return 'pt';
+      if (TZ_ES.test(tz)) return 'es';
+    }
+    return 'en';                                             // qualquer outro idioma: inglês
+  }
+
+  /* ---------- Contagem regressiva honesta (não reinicia) ---------- */
+  var DURATION = CONFIG.offerMinutes * 60 * 1000;
+  function offerStart() {
+    var now = Date.now();
+    var s = parseInt(store(CONFIG.storageKey), 10);
+    if (!s || isNaN(s) || s > now) { s = now; store(CONFIG.storageKey, String(s)); }
+    return s;
+  }
+  var START = offerStart();
+  function remaining() { return Math.max(0, START + DURATION - Date.now()); }
+  function expired() { return remaining() <= 0; }
+
+  /* ---------- Preço e links do idioma ativo ---------- */
+  function L() { return CONFIG.langs[lang]; }
+  function fmt(n) {
+    if (n === null || n === undefined || isNaN(n)) return 'VALOR_CHEIO';
+    var c = L();
+    var dec = Number.isInteger(n) ? 0 : 2;
+    return c.symbol + ' ' + n.toLocaleString(c.locale, { minimumFractionDigits: dec, maximumFractionDigits: 2 });
+  }
+  function currentPrice() {             // valor usado no botão e no Pixel
+    var c = L();
+    if (!expired()) return c.offer;
+    return (typeof c.full === 'number') ? c.full : c.offer;
+  }
+  function currentLink() { return expired() ? L().checkoutFull : L().checkout; }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+  function mmss(ms) {
+    var t = Math.ceil(ms / 1000), m = Math.floor(t / 60), s = t % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  /* ---------- Capas e mockup ---------- */
+  function coverHTML(theme, eager) {
+    var name = theme[lang];
+    if (theme.img) {
+      return '<img class="cover-img" src="' + esc(theme.img) + '" alt="' + esc(name) + '" ' +
+        (eager ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" width="300" height="400">';
+    }
+    return '<div class="cover" style="--bg:' + theme.bg + '" role="img" aria-label="' + esc(name) + '">' +
+      '<span class="brand">' + esc(T[lang].brand) + '</span>' +
+      '<span class="emoji" aria-hidden="true">' + theme.emoji + '</span>' +
+      '<span class="name">' + esc(name) + '</span></div>';
+  }
+  function bookHTML(theme, cls) {
+    return '<div class="book ' + cls + '"><div class="back"></div>' +
+      '<div class="spine" style="background:' + theme.bg + '"></div>' +
+      '<div class="pages"></div><div class="face">' + coverHTML(theme, true) + '</div></div>';
+  }
+  function mockupHTML(withCount) {
+    if (IMAGENS.mockup) {
+      return '<img src="' + esc(IMAGENS.mockup) + '" alt="' + esc(T[lang].productName) + '" fetchpriority="high" decoding="async" width="600" height="600" style="width:min(520px,100%);height:auto">';
+    }
+    var colors = ['#F2592A', '#FFD84D', '#5EC8F2', '#2FBF71', '#B56CE0'];
+    var crayons = colors.map(function (c) { return '<svg style="color:' + c + '"><use href="#crayon"/></svg>'; }).join('');
+    return '<div class="stack float">' +
+      bookHTML(TEMAS[1], 'b1') + bookHTML(TEMAS[3], 'b2') + bookHTML(TEMAS[0], 'b3') +
+      (withCount ? '<div class="count"><div><strong>20</strong><small>' + esc(T[lang].statBooks) + '</small></div></div>' : '') +
+      '<div class="crayons" aria-hidden="true">' + crayons + '</div></div>';
+  }
+
+  /* ---------- Render ---------- */
+  function renderPrices() {
+    var t = T[lang], c = L(), done = expired();
+    var html;
+    if (!done) {
+      html = '<div class="pricebox">' +
+        '<span class="launch">' + esc(t.launch) + '</span>' +
+        '<div class="row"><s class="old">' + esc(fmt(c.full)) + '</s>' +
+        '<span class="now">' + esc(fmt(c.offer)) + '</span>' +
+        '<span class="once">' + esc(t.oneTime) + '</span></div>' +
+        '<span class="ends">⏰ ' + esc(t.endsIn) + ' <b data-timer>' + mmss(remaining()) + '</b></span></div>';
+    } else {
+      html = '<div class="pricebox expired">' +
+        '<span class="launch" style="background:var(--sky-l);color:var(--sky-d)">' + esc(t.fullLabel) + '</span>' +
+        '<div class="row"><span class="now">' + esc(fmt(c.full)) + '</span>' +
+        '<span class="once">' + esc(t.oneTime) + '</span></div></div>';
+    }
+    document.querySelectorAll('[data-pricebox]').forEach(function (el) { el.innerHTML = html; });
+    document.getElementById('promo').hidden = done;
+    var so = document.querySelector('[data-sticky-old]');
+    so.textContent = done ? '' : fmt(c.full);
+    so.hidden = done;
+    document.querySelector('[data-sticky-now]').textContent = fmt(done ? c.full : c.offer);
+    var link = currentLink();
+    document.querySelectorAll('a.buy').forEach(function (a) { a.setAttribute('href', link); });
+  }
+
+  function renderTestimonials() {
+    var t = T[lang];
+    var filled = DEPOIMENTOS.filter(function (d) { return d.NOME && d.TEXTO; });
+    var preview = location.protocol === 'file:' || /^(localhost|127\.|\[::1\])/.test(location.hostname) || params.has('preview');
+    var section = document.getElementById('depoimentos');
+    section.hidden = filled.length === 0 && !preview;
+    var list = filled.length ? filled : DEPOIMENTOS;
+    document.getElementById('reviewGrid').innerHTML = list.map(function (d) {
+      if (!(d.NOME && d.TEXTO)) {
+        return '<article class="review empty">' +
+          '<span class="ph">★ ' + esc(t.reviewPh.rating) + '</span>' +
+          '<p class="text ph">' + esc(t.reviewPh.text) + '</p>' +
+          '<div class="rv-who"><span class="avatar" style="background:#C9D3DF">?</span><div><div class="name ph">' + esc(t.reviewPh.name) + '</div>' +
+          '<div class="city ph">' + esc(t.reviewPh.city) + '</div></div></div></article>';
+      }
+      var n = Math.max(0, Math.min(5, parseInt(d.NOTA, 10) || 0));
+      var stars = n ? '<div class="stars" aria-label="' + n + '/5">' + '★★★★★'.slice(0, n) + '<span style="color:#D9DEE7">' + '★★★★★'.slice(0, 5 - n) + '</span></div>' : '';
+      return '<article class="review">' + stars +
+        '<p class="text">“' + esc(d.TEXTO) + '”</p>' +
+        '<div class="rv-who"><span class="avatar">' + esc(d.NOME.trim().charAt(0).toUpperCase()) + '</span><div>' +
+        '<div class="name">' + esc(d.NOME) + '</div><div class="city">' + esc(d.CIDADE || '') + '</div></div></div></article>';
+    }).join('');
+  }
+
+  function render() {
+    var t = T[lang];
+    document.documentElement.lang = L().htmlLang;
+    document.title = t.docTitle;
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', t.metaDesc);
+
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var v = t[el.getAttribute('data-i18n')];
+      if (typeof v === 'string') el.textContent = v.replace('{year}', new Date().getFullYear());
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+      el.innerHTML = t[el.getAttribute('data-i18n-html')] || '';
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      el.setAttribute('aria-label', t[el.getAttribute('data-i18n-aria')] || '');
+    });
+    document.querySelectorAll('[data-list]').forEach(function (el) {
+      el.innerHTML = (t[el.getAttribute('data-list')] || []).map(function (li) { return '<li>' + esc(li) + '</li>'; }).join('');
+    });
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
+    });
+
+    document.getElementById('heroArt').innerHTML = mockupHTML(true);
+    document.getElementById('offerArt').innerHTML = mockupHTML(false);
+
+    document.getElementById('features').innerHTML = t.features.map(function (f) {
+      return '<div class="feature"><span class="ico" aria-hidden="true">' + f.ico + '</span><div><h3>' + esc(f.t) + '</h3><p>' + esc(f.d) + '</p></div></div>';
+    }).join('');
+
+    document.getElementById('themes').innerHTML = TEMAS.map(function (th, i) {
+      return '<div class="theme"><div class="mini">' + coverHTML(th, false) + '</div>' +
+        '<span class="num">' + esc(t.bookN) + ' ' + (i + 1) + '</span>' +
+        '<span class="label">' + esc(th[lang]) + '</span></div>';
+    }).join('');
+
+    document.getElementById('whoGrid').innerHTML = t.who.map(function (w) {
+      return '<div class="who-card"><div class="ico" aria-hidden="true">' + w.ico + '</div><h3>' + esc(w.t) + '</h3><p>' + esc(w.d) + '</p></div>';
+    }).join('');
+
+    document.getElementById('faqList').innerHTML = t.faq.map(function (f, i) {
+      return '<details' + (i === 0 ? ' open' : '') + '><summary>' + esc(f.q) + '</summary><p>' + esc(f.a) + '</p></details>';
+    }).join('');
+
+    renderTestimonials();
+    renderPrices();
+  }
+
+  /* ---------- Relógio ---------- */
+  function tick() {
+    if (expired()) {
+      clearInterval(timerId); timerId = null;
+      renderPrices();                    // passa a mostrar só o preço cheio e LINK_PRECO_CHEIO
+      return;
+    }
+    var txt = mmss(remaining());
+    document.querySelectorAll('[data-timer]').forEach(function (el) { el.textContent = txt; });
+  }
+
+  /* ---------- Pixel: eventos ---------- */
+  function pixel(event) {
+    if (typeof window.fbq !== 'function') return;
+    window.fbq('track', event, {
+      value: currentPrice(),
+      currency: L().currency,
+      content_name: T[lang].productName,
+      content_type: 'product',
+      content_ids: ['colecao-pinta-conta-' + lang]
+    });
+  }
+
+  // InitiateCheckout em qualquer botão de compra
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.buy');
+    if (!a) return;
+    var url = currentLink();             // confere o link na hora do clique
+    a.setAttribute('href', url);
+    pixel('InitiateCheckout');
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();                  // dá tempo do Pixel registrar antes de sair da página
+    setTimeout(function () { location.href = a.href; }, 300);
+  });
+
+  // ViewContent quando a seção de oferta aparece na tela (uma vez)
+  function watchOffer() {
+    var el = document.querySelector('#oferta .offer-card');
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && !viewContentSent) {
+          viewContentSent = true;
+          pixel('ViewContent');
+          io.disconnect();
+        }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -35% 0px' });
+    io.observe(el);
+  }
+
+  // Botão fixo no celular: aparece depois que o botão do topo sai da tela
+  function watchSticky() {
+    var sticky = document.getElementById('stickyBuy');
+    var heroBtn = document.querySelector('.hero .btn');
+    if (!('IntersectionObserver' in window)) { sticky.classList.add('show'); return; }
+    new IntersectionObserver(function (entries) {
+      sticky.classList.toggle('show', !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0);
+    }).observe(heroBtn);
+  }
+
+  // Seletor PT / EN / ES
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      lang = b.getAttribute('data-lang');
+      store('pc_lang', lang);
+      render();
+    });
+  });
+
+  lang = detectLang();
+  render();
+  watchOffer();
+  watchSticky();
+  if (!expired()) timerId = setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
