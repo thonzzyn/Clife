@@ -88,6 +88,7 @@ section{padding:64px 0;position:relative}
 .checks li{display:flex;gap:10px;align-items:flex-start;font-weight:700}
 .checks li::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/16px no-repeat;margin-top:1px}
 .hero-art{position:relative;min-height:330px;display:flex;align-items:center;justify-content:center}
+.hero-art:has(.mockup-img){min-height:0;order:-1;margin:-6px -4px 0}
 
 /* ---------- Caixa de preço ---------- */
 .pricebox{background:#fff;border:2px dashed var(--peach);border-radius:18px;padding:14px 18px;margin:0 0 18px;max-width:440px}
@@ -115,6 +116,8 @@ section{padding:64px 0;position:relative}
 .stack .count small{font-size:.72rem;font-weight:700;display:block;padding:0 8px}
 .crayons{position:absolute;bottom:-4px;left:-10px;z-index:6;display:flex;gap:2px;transform:rotate(-8deg)}
 .crayons svg{width:22px;height:96px}
+.mockup-img{width:min(560px,100%);height:auto;filter:drop-shadow(0 18px 28px rgba(38,43,64,.18))}
+.mockup-img.framed{border-radius:24px;border:5px solid #fff;filter:none;box-shadow:var(--shadow-lg);transform:rotate(-1.5deg)}
 .float{animation:float 5s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-8px)}}
 
@@ -225,6 +228,7 @@ footer p{margin:.3em 0}
   .hero{padding:56px 0 80px}
   .hero-grid{grid-template-columns:1.08fr .92fr;gap:40px}
   .hero-art{min-height:430px}
+  .hero-art:has(.mockup-img){order:0;margin:0}
   .hero-art .stack{transform:scale(1.22)}
   .themes{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
   .features{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -289,7 +293,7 @@ footer p{margin:.3em 0}
         <a class="btn buy" href="#oferta"><svg><use href="#cart"/></svg><span data-i18n="ctaHero"></span></a>
         <p class="micro"><svg><use href="#lock"/></svg><span data-i18n="ctaMicro"></span></p>
       </div>
-      <!-- IMAGEM_MOCKUP: o mockup entra aqui (configure em IMAGENS.mockup no script) -->
+      <!-- IMAGEM_MOCKUP: o mockup de cada idioma entra aqui (configure em IMAGENS.mockup no script) -->
       <div class="hero-art" id="heroArt"></div>
     </div>
     <div class="wrap">
@@ -413,11 +417,17 @@ var CONFIG = {
   }
 };
 
-/* IMAGENS — deixe '' para usar os livros desenhados em CSS.
-   IMAGEM_MOCKUP: imagem do mockup da coleção (PNG/WebP com fundo transparente fica melhor).
+/* IMAGENS — deixe src: '' para usar os livros desenhados em CSS.
+   IMAGEM_MOCKUP: um mockup por idioma, com as capas traduzidas.
+     src: caminho da imagem · w/h: tamanho real em pixels · moldura: true põe cantos arredondados e sombra
+     (use em imagens com fundo; em PNG/WebP de fundo transparente, deixe false).
    IMAGEM_CAPA_01 ... IMAGEM_CAPA_20: capa de cada livro, no campo "img" de cada tema abaixo (proporção 3:4). */
 var IMAGENS = {
-  mockup: '' // IMAGEM_MOCKUP  ex.: 'img/mockup.webp'
+  mockup: { // IMAGEM_MOCKUP
+    pt: { src: 'img/mockup-pt.webp', w: 1200, h: 800, moldura: false },
+    en: { src: 'img/mockup-en.webp', w: 900,  h: 529, moldura: true },
+    es: { src: 'img/mockup-es.webp', w: 900,  h: 529, moldura: true }
+  }
 };
 
 /* Os 20 temas (troque nomes, emojis e cores para bater com os livros reais) */
@@ -745,8 +755,11 @@ var T = {
       '<div class="pages"></div><div class="face">' + coverHTML(theme, true) + '</div></div>';
   }
   function mockupHTML(withCount) {
-    if (IMAGENS.mockup) {
-      return '<img src="' + esc(IMAGENS.mockup) + '" alt="' + esc(T[lang].productName) + '" fetchpriority="high" decoding="async" width="600" height="600" style="width:min(520px,100%);height:auto">';
+    var m = IMAGENS.mockup && IMAGENS.mockup[lang];
+    if (m && m.src) {
+      // topo: carrega com prioridade (é a primeira coisa que aparece); oferta: carrega só quando chegar perto
+      return '<img class="mockup-img' + (m.moldura ? ' framed' : '') + '" src="' + esc(m.src) + '" alt="' + esc(T[lang].productName) + '" ' +
+        (withCount ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" width="' + m.w + '" height="' + m.h + '">';
     }
     var colors = ['#F2592A', '#FFD84D', '#5EC8F2', '#2FBF71', '#B56CE0'];
     var crayons = colors.map(function (c) { return '<svg style="color:' + c + '"><use href="#crayon"/></svg>'; }).join('');
