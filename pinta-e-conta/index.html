@@ -184,6 +184,11 @@ section{padding:64px 0;position:relative}
 .offer-art .stack{transform:scale(.82);transform-origin:center;margin:-24px 0}
 .included{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}
 .included li{display:flex;gap:10px;font-weight:700}
+.bump{display:flex;gap:12px;align-items:center;background:var(--yellow-l);border:2px dashed #F2C230;border-radius:16px;padding:12px 14px;margin:0 0 18px;max-width:440px}
+.bump-ico{font-size:1.9rem;flex:none}
+.bump strong{display:block;line-height:1.25}
+.bump-price{color:var(--coral-d);white-space:nowrap}
+.bump span:not(.bump-price){display:block;font-size:.92rem;color:var(--muted)}
 .included li::before{content:"✏️";flex:none}
 .offer .btn{max-width:none}
 .trust{display:grid;gap:12px;margin-top:18px}
@@ -348,6 +353,7 @@ footer p{margin:.3em 0}
           <h3 data-i18n="productName"></h3>
           <ul class="included" data-list="included"></ul>
           <div data-pricebox></div>
+          <div class="bump" data-bump hidden></div>
           <a class="btn buy" href="#"><svg><use href="#cart"/></svg><span data-i18n="ctaOffer"></span></a>
           <div class="trust">
             <div class="trust-item">
@@ -408,9 +414,11 @@ var IMG_DATA = {
    CONFIGURAÇÃO — troque só o que está em MAIÚSCULAS
    ===================================================================== */
 
-/* VALOR_CHEIO: preço normal (sem desconto) de cada idioma, em número.
-   Ex.: pt: 47  ·  en: 19.90  ·  es: 19.90
-   Enquanto estiver null, a página mostra o texto "VALOR_CHEIO" no lugar do preço riscado. */
+/* VALOR_CHEIO: preço normal de cada idioma, só se existir um desconto de verdade.
+   null (como está) = sem desconto: a página mostra só o preço (R$ 27 / US$ 9.90),
+   sem contagem regressiva nem preço riscado.
+   Se um dia criar um preço cheio maior (ex.: pt: 47), a contagem de 15 minutos liga sozinha:
+   mostra o preço cheio riscado e, quando zerar, passa a usar o preço cheio e o LINK_PRECO_CHEIO. */
 var VALOR_CHEIO = { pt: null, en: null, es: null };
 
 var CONFIG = {
@@ -419,7 +427,8 @@ var CONFIG = {
   storageKey: 'pc_oferta_inicio',   // onde o horário de início fica guardado (localStorage)
   langs: {
     pt: { locale: 'pt-BR', htmlLang: 'pt-BR', currency: 'BRL', symbol: 'R$',  offer: 27,   full: VALOR_CHEIO.pt,
-          checkout: 'LINK_CHECKOUT_PT', checkoutFull: 'LINK_PRECO_CHEIO_PT' },
+          checkout: 'LINK_CHECKOUT_PT', checkoutFull: 'LINK_PRECO_CHEIO_PT',
+          extra: 14.90 },  // Versão Trilíngue, oferecida no checkout (order bump). Use null para esconder o aviso.
     en: { locale: 'en-US', htmlLang: 'en',    currency: 'USD', symbol: 'US$', offer: 9.90, full: VALOR_CHEIO.en,
           checkout: 'LINK_CHECKOUT_EN', checkoutFull: 'LINK_PRECO_CHEIO_EN' },
     es: { locale: 'es-MX', htmlLang: 'es',    currency: 'USD', symbol: 'US$', offer: 9.90, full: VALOR_CHEIO.es,
@@ -543,6 +552,8 @@ var T = {
     ],
     footerDigital: 'Produto digital: arquivos em PDF para imprimir. Nenhum item físico é enviado.',
     footerRights: '© {year} Pinta & Conta. Todos os direitos reservados.',
+    bumpTitle: 'Versão Trilíngue',
+    bumpText: 'Os 20 livros também em inglês e espanhol. Você pode incluir no pedido, na página de pagamento.',
     linkMissing: 'Link de checkout ainda não configurado'
   },
 
@@ -735,12 +746,14 @@ var T = {
     var dec = Number.isInteger(n) ? 0 : 2;
     return c.symbol + ' ' + n.toLocaleString(c.locale, { minimumFractionDigits: dec, maximumFractionDigits: 2 });
   }
+  // Só existe contagem se houver desconto real (VALOR_CHEIO maior que o preço da oferta)
+  function hasDiscount() { var c = L(); return typeof c.full === 'number' && c.full > c.offer; }
+  function onPromo() { return hasDiscount() && !expired(); }
   function currentPrice() {             // valor usado no botão e no Pixel
     var c = L();
-    if (!expired()) return c.offer;
-    return (typeof c.full === 'number') ? c.full : c.offer;
+    return (hasDiscount() && expired()) ? c.full : c.offer;
   }
-  function currentLink() { return expired() ? L().checkoutFull : L().checkout; }
+  function currentLink() { return (hasDiscount() && expired()) ? L().checkoutFull : L().checkout; }
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (ch) {
@@ -790,9 +803,9 @@ var T = {
 
   /* ---------- Render ---------- */
   function renderPrices() {
-    var t = T[lang], c = L(), done = expired();
+    var t = T[lang], c = L(), promo = onPromo();
     var html;
-    if (!done) {
+    if (promo) {
       html = '<div class="pricebox">' +
         '<span class="launch">' + esc(t.launch) + '</span>' +
         '<div class="row"><s class="old">' + esc(fmt(c.full)) + '</s>' +
@@ -802,15 +815,21 @@ var T = {
     } else {
       html = '<div class="pricebox expired">' +
         '<span class="launch" style="background:var(--sky-l);color:var(--sky-d)">' + esc(t.fullLabel) + '</span>' +
-        '<div class="row"><span class="now">' + esc(fmt(c.full)) + '</span>' +
+        '<div class="row"><span class="now">' + esc(fmt(currentPrice())) + '</span>' +
         '<span class="once">' + esc(t.oneTime) + '</span></div></div>';
     }
     document.querySelectorAll('[data-pricebox]').forEach(function (el) { el.innerHTML = html; });
-    document.getElementById('promo').hidden = done;
+    document.getElementById('promo').hidden = !promo;
     var so = document.querySelector('[data-sticky-old]');
-    so.textContent = done ? '' : fmt(c.full);
-    so.hidden = done;
-    document.querySelector('[data-sticky-now]').textContent = fmt(done ? c.full : c.offer);
+    so.textContent = promo ? fmt(c.full) : '';
+    so.hidden = !promo;
+    document.querySelector('[data-sticky-now]').textContent = fmt(currentPrice());
+    var bump = document.querySelector('[data-bump]');
+    bump.hidden = !(typeof c.extra === 'number' && t.bumpTitle);
+    if (!bump.hidden) {
+      bump.innerHTML = '<span class="bump-ico" aria-hidden="true">🌎</span><div><strong>' + esc(t.bumpTitle) +
+        ' <span class="bump-price">+ ' + esc(fmt(c.extra)) + '</span></strong><span>' + esc(t.bumpText) + '</span></div>';
+    }
     var link = currentLink();
     document.querySelectorAll('a.buy').forEach(function (a) { a.setAttribute('href', link); });
   }
@@ -981,6 +1000,7 @@ var T = {
       lang = b.getAttribute('data-lang');
       store('pc_lang', lang);
       render();
+      if (onPromo() && !timerId) timerId = setInterval(tick, 1000);
     });
   });
 
@@ -988,7 +1008,7 @@ var T = {
   render();
   watchOffer();
   watchSticky();
-  if (!expired()) timerId = setInterval(tick, 1000);
+  if (onPromo()) timerId = setInterval(tick, 1000);
 })();
 </script>
 </body>
