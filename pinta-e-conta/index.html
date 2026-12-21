@@ -423,10 +423,10 @@ var IMG_DATA = {
    (fuso horário e região do navegador), não do idioma:
    Brasil = BRL · países do euro = EUR · resto do mundo = USD.
    Para testar: ?moeda=BRL, ?moeda=USD ou ?moeda=EUR no fim do link. */
-var PRECOS = { BRL: 26.99, USD: 6.99, EUR: 6.99 };
+var PRECOS = { BRL: 26.99, USD: 7, EUR: 7 };
 
 /* VALOR_CHEIO: preço normal de cada idioma, só se existir um desconto de verdade.
-   null (como está) = sem desconto: a página mostra só o preço (R$ 26,99 / US$ 6.99 / € 6,99),
+   null (como está) = sem desconto: a página mostra só o preço (R$ 26,99 / US$ 7 / € 7),
    sem contagem regressiva nem preço riscado.
    Se um dia criar um preço cheio maior (ex.: pt: 47), a contagem de 15 minutos liga sozinha:
    mostra o preço cheio riscado e, quando zerar, passa a usar o preço cheio e o LINK_PRECO_CHEIO. */
