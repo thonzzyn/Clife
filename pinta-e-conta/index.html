@@ -248,6 +248,8 @@ footer p{margin:.3em 0}
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 </style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1987794078590797&ev=PageView&noscript=1"></noscript>
@@ -764,7 +766,16 @@ var T = {
     var c = L();
     return (hasDiscount() && expired()) ? c.full : c.offer;
   }
-  function currentLink() { return (hasDiscount() && expired()) ? L().checkoutFull : L().checkout; }
+  // Repassa a origem da visita (utm_*, src, sck, fbclid) para a Hotmart, que mostra isso no relatório de vendas.
+  function withTracking(url) {
+    if (!/^https?:\/\//i.test(url)) return url;
+    var u = new URL(url), keep = /^(utm_\w+|src|sck|fbclid|gclid|xcod)$/;
+    params.forEach(function (v, k) { if (keep.test(k) && v) u.searchParams.set(k, v); });
+    if (!u.searchParams.get('src')) u.searchParams.set('src', params.get('utm_source') || (document.referrer ? new URL(document.referrer).hostname : 'direto'));
+    if (!u.searchParams.get('sck')) u.searchParams.set('sck', 'site-' + lang);
+    return u.toString();
+  }
+  function currentLink() { return withTracking((hasDiscount() && expired()) ? L().checkoutFull : L().checkout); }
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (ch) {
