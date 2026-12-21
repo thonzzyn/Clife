@@ -283,6 +283,7 @@ footer p{margin:.3em 0}
 </header>
 
 <!-- Faixa da contagem: some sozinha quando o preço de lançamento acaba -->
+<div class="promo" id="launchBar">⏰ <span data-i18n="launchBadge"></span></div>
 <div class="promo" id="promo">
   <span data-i18n="promoText"></span> <span class="timer" data-timer>15:00</span>
 </div>
@@ -502,6 +503,7 @@ var T = {
     brand: 'Pinta & Conta',
     productName: 'Coleção Pinta & Conta',
     promoText: '🎉 Preço de lançamento termina em',
+    launchBadge: 'Oferta de lançamento',
     heroBadge: '🖍️ Para crianças de 3 a 8 anos',
     heroTitle: '20 livros de colorir que contam <span>histórias</span>',
     heroSub: '400 desenhos de traço grosso em PDF para imprimir em casa. Cada página traz uma frase da história, para a criança pintar enquanto a história acontece.',
@@ -569,6 +571,7 @@ var T = {
     brand: 'Color & Tell',
     productName: 'Color & Tell Collection',
     promoText: '🎉 Launch price ends in',
+    launchBadge: 'Launch offer',
     heroBadge: '🖍️ For kids ages 3 to 8',
     heroTitle: '20 coloring books that tell <span>stories</span>',
     heroSub: '400 bold-line drawings in printable PDF. Every page has one line of the story, so kids color while the story unfolds.',
@@ -634,6 +637,7 @@ var T = {
     brand: 'Pinta y Cuenta',
     productName: 'Colección Pinta y Cuenta',
     promoText: '🎉 El precio de lanzamiento termina en',
+    launchBadge: 'Oferta de lanzamiento',
     heroBadge: '🖍️ Para niños de 3 a 8 años',
     heroTitle: '20 libros para colorear que cuentan <span>historias</span>',
     heroSub: '400 dibujos de trazo grueso en PDF para imprimir en casa. Cada página trae una frase del cuento, para que el niño pinte mientras la historia avanza.',
@@ -842,6 +846,7 @@ var T = {
         '<span class="once">' + esc(t.oneTime) + '</span></div></div>';
     }
     var badge = '<span class="launch" style="background:var(--sky-l);color:var(--sky-d)">🌎 ' + esc(t.langsBadge) + '</span>';
+    badge = '<span class="launch">⏰ ' + esc(t.launchBadge) + '</span> ' + badge;
     if (!c.showPrice) html = '<div class="pricebox expired">' + badge + '</div>';
     else html = '<div style="margin-bottom:8px">' + badge + '</div>' + html;
     document.querySelectorAll('[data-pricebox]').forEach(function (el) { el.innerHTML = html; });
