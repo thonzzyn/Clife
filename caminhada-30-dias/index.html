@@ -205,6 +205,7 @@ if(timerOn){var K='oferta-caminhada-30-dias',fim=0;try{fim=+localStorage.getItem
  var encerrar=function(){
   if(temCheio){preco=CHEIO;url=CHECKOUT_CHEIO_URL;aplicar();tx.innerHTML='Sua oferta exclusiva de 15 minutos terminou. Preço atual: R$ '+CHEIO.t;return;}
   document.querySelectorAll('.js-buy').forEach(function(a){var p=document.createElement('p');p.className='fim-oferta';p.textContent='Sua oferta exclusiva de 15 minutos terminou';a.parentNode.replaceChild(p,a);});
+  var mb=document.querySelector('.mbar');if(mb)mb.style.display='none';
   tx.innerHTML='Sua oferta exclusiva de 15 minutos terminou';};
  (function tick(){var r=fim-Date.now();if(r<=0){encerrar();return;}
   var m=Math.floor(r/60000),s=Math.floor(r%60000/1000);tx.innerHTML='Oferta exclusiva: termina em <b>'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s+'</b>';setTimeout(tick,1000);})();}
