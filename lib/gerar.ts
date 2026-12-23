@@ -1,17 +1,18 @@
 import 'server-only';
 import { generateText, Output, type LanguageModel } from 'ai';
-import { google } from '@ai-sdk/google';
+import { createGoogleGenerativeAI } from '@ai-sdk/google';
 import { kitSchema, type Kit, type KitGerado, type Respostas } from './kit';
 import { SISTEMA, montarPedido } from './prompt';
 import { lerPreco, precoNoventaENove } from './preco';
 import type { Plan } from './plans';
 
 /**
- * Com GOOGLE_GENERATIVE_AI_API_KEY usa a cota grátis do Google AI Studio.
+ * Com GEMINI_API_KEY (ou GOOGLE_GENERATIVE_AI_API_KEY) usa a cota grátis do Google AI Studio.
  * Sem ela, usa o AI Gateway da Vercel (precisa de crédito na conta).
  */
 function modelo(): LanguageModel {
-  if (process.env.GOOGLE_GENERATIVE_AI_API_KEY) return google(process.env.AI_MODEL || 'gemini-flash-latest');
+  const chave = process.env.GEMINI_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY;
+  if (chave) return createGoogleGenerativeAI({ apiKey: chave })(process.env.AI_MODEL || 'gemini-3.8-flash');
   return process.env.AI_MODEL || 'google/gemini-3.8-flash';
 }
 
