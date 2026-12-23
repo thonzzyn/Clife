@@ -20,6 +20,7 @@ export async function GET(req: Request) {
   };
   const s = store();
   const id = db.novoId(6);
+  let uid: string | null = null;
   const chaveTeste = `saude/${id}.json`;
   try {
     await s.putJSON(chaveTeste, { n: 1 }, { onlyIfNew: true });
@@ -47,10 +48,11 @@ export async function GET(req: Request) {
     const email = `saude-${id}@teste.invalid`;
     const u = await db.criarUsuario({ email, nome: 'Teste', senhaHash: 'x' });
     ok(u, 'cria conta');
+    uid = u!.id;
     ok(await db.reservarLancamento(u!.id, 'gratis'), 'reserva lançamento');
     ok(!(await db.reservarLancamento(u!.id, 'gratis')), 'barra o segundo no grátis');
     const respostas = respostasSchema.parse({
-      produto: 'Produto de teste', tipo: 'digital', publico: 'gente', problema: 'x', conteudo: 'y', tom: 'direto', tema: 'caderno',
+      produto: 'Produto de teste', tipo: 'digital', publico: 'gente', problema: 'resolver um problema', conteudo: 'um arquivo de teste', tom: 'direto', tema: 'caderno',
     });
     const kit = tratar(kitDeExemplo(respostas, PLANOS.gratis), respostas, PLANOS.gratis);
     const salvo = { id: db.novoId(), dono: u!.id, criadoEm: new Date().toISOString(), respostas, kit, tema: 'caderno' as const, slug: null, plano: 'gratis' as const };
@@ -63,16 +65,19 @@ export async function GET(req: Request) {
     await db.apagarKit(u!.id, salvo.id);
     ok((await db.lerPagina(slug)) === null, 'apaga e tira do ar');
 
-    // Limpeza
-    await Promise.all([
-      s.del(chaveTeste),
-      s.del(`usuarios/${u!.id}.json`),
-      s.del(`direitos/${u!.id}.json`),
-      s.del(`uso/${u!.id}/${db.mesAtual()}.json`),
-      s.del(`kits/${u!.id}/lista.json`),
-    ]);
     return NextResponse.json({ ok: true, armazenamento: process.env.BLOB_STORE_ID ? 'blob' : 'outro', passos });
   } catch (e) {
     return NextResponse.json({ ok: false, passos, erro: String(e) }, { status: 500 });
+  } finally {
+    const apagar = [s.del(chaveTeste)];
+    if (uid) {
+      apagar.push(
+        s.del(`usuarios/${uid}.json`),
+        s.del(`direitos/${uid}.json`),
+        s.del(`uso/${uid}/${db.mesAtual()}.json`),
+        s.del(`kits/${uid}/lista.json`),
+      );
+    }
+    await Promise.allSettled(apagar);
   }
 }
