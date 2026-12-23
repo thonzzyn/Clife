@@ -41,17 +41,17 @@ h1{font-size:clamp(36px,10vw,54px);margin:6px 0 16px}
 h1 em{display:block}
 .sub{font-size:18px;opacity:.9;margin:0 0 26px;max-width:34ch}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;border:0;border-radius:999px;background:var(--acc);color:var(--ink);font-weight:900;font-size:19px;letter-spacing:-.01em;text-decoration:none;padding:16px 26px;cursor:pointer;box-shadow:0 16px 36px -14px var(--acc);transition:transform .15s,filter .15s}
-.btn:hover{filter:brightness(1.06)}.btn:active{transform:scale(.985)}
+@media(hover:hover){.btn:hover{filter:brightness(1.06)}.op:hover{border-color:rgba(255,255,255,.32)}}.btn:active{transform:scale(.985)}
 .btn svg{width:20px;height:20px;flex:none}
 .mini{font-size:14px;opacity:.7;text-align:center;margin:12px 0 0}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 
 /* abertura */
-.leque{position:relative;height:250px;margin:22px 0 22px}
-.leque img{position:absolute;top:0;left:50%;width:150px;border-radius:8px;box-shadow:0 24px 44px -18px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06)}
+.leque{position:relative;height:clamp(210px,62vw,250px);margin:22px 0 22px}
+.leque img{position:absolute;top:0;left:50%;width:clamp(112px,35vw,150px);border-radius:8px;box-shadow:0 24px 44px -18px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06)}
 .leque .l1{transform:translateX(-128%) translateY(26px) rotate(-11deg)}
 .leque .l3{transform:translateX(28%) translateY(26px) rotate(11deg)}
-.leque .l2{transform:translateX(-50%);z-index:2;width:166px}
+.leque .l2{transform:translateX(-50%);z-index:2;width:clamp(124px,39vw,166px)}
 .intro-fim{margin-top:auto}
 
 /* perguntas */
@@ -62,7 +62,6 @@ h1 em{display:block}
 #q-txt{font-size:clamp(28px,7.6vw,38px);margin:0 0 22px}
 .opcoes{display:flex;flex-direction:column;gap:11px}
 .op{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:17px 18px;font-size:17px;font-weight:600;line-height:1.35;cursor:pointer;transition:border-color .15s,background-color .15s,transform .1s}
-.op:hover{border-color:rgba(255,255,255,.32)}
 .op:active{transform:scale(.99)}
 .op .bola{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;margin-left:auto}
 .op .bola svg{width:14px;height:14px;opacity:0;color:var(--ink)}
@@ -94,7 +93,7 @@ h1 em{display:block}
 .bloco li svg{flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;padding:4px;background:var(--acc);color:var(--ink)}
 .motivos li{opacity:.95}
 .motivos li:before{content:"";flex:none;width:6px;align-self:stretch;border-radius:9px;background:var(--acc);opacity:.85}
-.compra{margin:22px 0 6px}
+.compra{margin:22px 0 6px}.topo-compra{margin:0 0 26px}
 .outros{margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
 .outros p{font-weight:800;margin:0 0 12px}
 .outro{display:flex;align-items:center;gap:14px;padding:10px;border-radius:16px;border:1.5px solid var(--line);color:inherit;text-decoration:none;margin-bottom:10px;background:var(--card)}
@@ -151,10 +150,13 @@ h1 em{display:block}
       <div class="entra"><h2 id="r-nome"></h2><p id="r-preco"></p></div>
     </div>
     <p id="r-tag" class="entra"></p>
+    <div class="compra topo-compra entra">
+      <a class="btn js-ir" href="#">Ver o guia</a>
+    </div>
     <div class="bloco motivos entra"><h3>Por que esse</h3><ul id="r-motivos"></ul></div>
     <div class="bloco entra"><h3>O que vem no guia</h3><ul id="r-itens"></ul></div>
     <div class="compra entra">
-      <a class="btn" id="r-btn" href="#">Ver o guia</a>
+      <a class="btn js-ir" href="#">Ver o guia</a>
       <p class="mini">Pagamento único. PDF no e-mail na hora e garantia de 7 dias.</p>
     </div>
     <div class="outros">
@@ -287,8 +289,8 @@ function mostraRes(){
   if(!mot.length)mot=[g.extra];
   $('r-motivos').innerHTML='';mot.forEach(function(t){var li=document.createElement('li');var s=document.createElement('span');s.textContent=t;li.appendChild(s);$('r-motivos').appendChild(li)});
   $('r-itens').innerHTML='';g.itens.forEach(function(t){var li=document.createElement('li');li.innerHTML=CHECK+'<span></span>';li.lastChild.textContent=t;$('r-itens').appendChild(li)});
-  var btn=$('r-btn');btn.href=linkPara(res);
-  btn.innerHTML='';btn.appendChild(document.createTextNode('Ver o '+g.nome+' '));btn.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
+  Array.prototype.forEach.call(document.querySelectorAll('.js-ir'),function(btn){btn.href=linkPara(res);
+  btn.innerHTML='';btn.appendChild(document.createTextNode('Ver o '+g.nome+' '));btn.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>')});
   var out=$('r-outros');out.innerHTML='';
   Object.keys(G).filter(function(k){return k!==res}).forEach(function(k){
     var a=document.createElement('a');a.className='outro';a.href=linkPara(k);a.dataset.k=k;
@@ -305,7 +307,7 @@ $('comecar').addEventListener('click',function(){
   vai(0,true);
 });
 $('voltar').addEventListener('click',function(){history.back()});
-$('r-btn').addEventListener('click',function(){ev('trackCustom','QuizClick',{resultado:res,escolheu:res,content_name:G[res].nome})});
+Array.prototype.forEach.call(document.querySelectorAll('.js-ir'),function(b){b.addEventListener('click',function(){ev('trackCustom','QuizClick',{resultado:res,escolheu:res,content_name:G[res].nome})})});
 $('refazer').addEventListener('click',function(){resp=[];res=null;vai(0,true)});
 window.addEventListener('popstate',function(e){
   var p=e.state&&e.state.p!==undefined?e.state.p:'intro';
