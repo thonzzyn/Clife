@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitrine 24h | Página e anúncio pro seu negócio em Lauro de Freitas e Salvador</title>
+<meta name="description" content="Página com botão pro seu WhatsApp e anúncio no Facebook e Instagram, no ar em 24 horas. Pra loja e prestador de serviço de Lauro de Freitas e Salvador.">
+<meta name="theme-color" content="#0E2436">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Página e anúncio do seu negócio no ar em 24 horas">
+<meta property="og:description" content="Pra loja e prestador de serviço de Lauro de Freitas e Salvador. Você manda fotos e preços hoje, amanhã está no ar.">
+<meta property="og:image" content="https://vitrine24h.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E2436'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-weight='900' font-size='28' text-anchor='middle' fill='%23FFC93C'%3E24h%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noite:#0E2436;
+  --mare:#15344D;
+  --linha:#2B4B65;
+  --papel:#F5F0E6;
+  --papel-sombra:#E4DCCB;
+  --tinta:#1A1A18;
+  --tinta-suave:#55524B;
+  --sol:#FFC93C;
+  --zap:#25D366;
+  --zap-tinta:#06301A;
+  --texto:#E9F0F5;
+  --suave:#A6BACA;
+  --display:"Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --corpo:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--noite);color:var(--texto);font-family:var(--corpo);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:rgba(14,36,54,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:900;font-size:26px;letter-spacing:.01em}
+.marca-selo{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:2.5px solid var(--sol);color:var(--sol);font-size:15px;font-weight:900;transform:rotate(-10deg)}
+.btn-topo{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--zap);color:var(--zap-tinta);font-weight:700;font-size:15px;text-decoration:none}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 26px;border-radius:14px;font-weight:700;font-size:18px;text-decoration:none;border:0;cursor:pointer;font-family:var(--corpo)}
+.btn-zap{background:var(--zap);color:var(--zap-tinta);box-shadow:0 6px 0 #149447}
+.btn-zap:active{transform:translateY(3px);box-shadow:0 3px 0 #149447}
+.btn svg{width:22px;height:22px;flex:none}
+.link-seco{color:var(--texto);font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--sol)}
+
+/* hero */
+.hero{padding:44px 0 56px}
+.hero .wrap{display:grid;gap:40px}
+.onde{display:inline-flex;align-items:center;gap:8px;color:var(--suave);font-size:15px;margin:0 0 14px}
+.onde svg{width:16px;height:16px;color:var(--sol)}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(3rem,12.5vw,5.9rem);line-height:.9;letter-spacing:-.005em;margin:0 0 20px;text-wrap:balance}
+.sub{font-size:clamp(1.05rem,3.9vw,1.25rem);color:#D3DFE8;max-width:34ch;margin:0 0 28px}
+.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+
+/* cartão de ponto */
+.ponto{position:relative;background:var(--papel);color:var(--tinta);border-radius:6px;padding:22px 22px 20px 46px;box-shadow:0 22px 40px -18px rgba(0,0,0,.55);max-width:470px;transform:rotate(-1.2deg)}
+.ponto::before{content:"";position:absolute;left:14px;top:16px;bottom:16px;width:12px;background:radial-gradient(circle at 6px 6px,var(--noite) 5px,transparent 5.5px) 0 0/12px 30px repeat-y}
+.ponto h2{font-family:var(--corpo);font-size:15px;font-weight:700;margin:0 0 12px;color:var(--tinta-suave)}
+.batida{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:12px 0;border-top:1.5px dashed #BDB3A0}
+.batida:last-of-type{border-bottom:1.5px dashed #BDB3A0}
+.batida .quando{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.05;white-space:nowrap}
+.batida .quem{font-size:13px;font-weight:700;color:var(--tinta-suave);grid-column:1/-1;margin-bottom:-2px}
+.batida .oque{font-size:15px;line-height:1.35;align-self:center}
+.ponto .nota{font-size:13px;color:var(--tinta-suave);margin:12px 0 0;max-width:30ch}
+.carimbo{position:absolute;right:-10px;bottom:-26px;width:112px;height:112px;border-radius:50%;border:4px solid var(--sol);color:var(--sol);display:grid;place-items:center;text-align:center;transform:rotate(-14deg);background:var(--noite);box-shadow:0 0 0 6px var(--noite)}
+.carimbo b{display:block;font-family:var(--display);font-weight:900;font-size:44px;line-height:.85}
+.carimbo span{display:block;font-size:12px;font-weight:700;margin-top:2px}
+@keyframes bate{0%{transform:rotate(-14deg) scale(1.6);opacity:0}60%{transform:rotate(-14deg) scale(.94);opacity:1}100%{transform:rotate(-14deg) scale(1)}}
+.carimbo.anima{animation:bate .5s cubic-bezier(.3,1.4,.5,1) .5s both}
+@media (prefers-reduced-motion:reduce){.carimbo.anima{animation:none}}
+
+/* seções */
+section{padding:64px 0}
+h2.titulo{font-family:var(--display);font-weight:900;font-size:clamp(2.3rem,8.5vw,3.6rem);line-height:.95;margin:0 0 16px;text-wrap:balance}
+.intro{color:#C9D6E0;max-width:58ch;margin:0 0 32px}
+
+/* feito por aqui */
+.casos{background:var(--mare)}
+.telas{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:640px}
+.tela figure{margin:0}
+.celular{border-radius:28px;padding:8px;background:#05121C;box-shadow:0 0 0 1.5px #3D5D78 inset,0 20px 36px -16px rgba(0,0,0,.6)}
+.celular img{border-radius:21px;width:100%;height:auto;aspect-ratio:500/900;object-fit:cover}
+.tela figcaption{margin-top:12px;font-size:15px;line-height:1.35}
+.tela figcaption b{display:block;font-weight:700}
+.tela figcaption span{color:var(--suave)}
+.tela figcaption a{display:inline-block;margin-top:6px;font-size:14px;font-weight:600;text-decoration-color:var(--sol);text-underline-offset:4px}
+.franco{margin:28px 0 0;padding-left:16px;border-left:3px solid var(--sol);max-width:56ch;color:#D3DFE8}
+
+/* passos */
+.passos{list-style:none;padding:0;margin:0;display:grid;gap:0;counter-reset:passo;max-width:720px}
+.passos li{counter-increment:passo;display:grid;grid-template-columns:56px 1fr;gap:0 16px;padding:20px 0;border-top:1px solid var(--linha)}
+.passos li:last-child{border-bottom:1px solid var(--linha)}
+.passos li::before{content:counter(passo);font-family:var(--display);font-weight:900;font-size:46px;line-height:.9;color:var(--sol);grid-row:span 2}
+.passos h3{margin:0 0 4px;font-size:19px;font-weight:700}
+.passos p{margin:0;color:var(--suave)}
+
+/* pacotes */
+.pacotes-grade{display:grid;gap:34px;align-items:start}
+.comanda{position:relative;background:var(--papel);color:var(--tinta);padding:30px 24px 26px;border-radius:2px 2px 6px 6px;box-shadow:0 18px 34px -18px rgba(0,0,0,.6)}
+.comanda::before{content:"";position:absolute;left:0;right:0;top:-9px;height:10px;background:radial-gradient(circle at 7px 0,transparent 6px,var(--papel) 6.5px) 0 0/14px 10px repeat-x}
+.comanda h3{font-family:var(--display);font-weight:800;font-size:30px;line-height:1;margin:0 0 6px}
+.comanda .pra-quem{font-size:15px;color:var(--tinta-suave);margin:0 0 18px;min-height:2.6em}
+.preco{display:flex;align-items:baseline;gap:6px;padding:14px 0;border-top:1.5px dashed #BDB3A0;border-bottom:1.5px dashed #BDB3A0;margin-bottom:18px}
+.preco .rs{font-weight:700;font-size:18px}
+.preco .valor{font-family:var(--display);font-weight:900;font-size:58px;line-height:.85;letter-spacing:-.01em}
+.preco .cent{font-family:var(--display);font-weight:800;font-size:28px;align-self:flex-start}
+.preco .vez{font-size:14px;color:var(--tinta-suave);margin-left:auto;text-align:right;line-height:1.2}
+.comanda ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
+.comanda li{position:relative;padding-left:28px;font-size:16px;line-height:1.4}
+.comanda li::before{content:"";position:absolute;left:2px;top:4px;width:15px;height:15px;border:2px solid var(--tinta);border-radius:3px}
+.comanda li::after{content:"";position:absolute;left:6px;top:5px;width:6px;height:11px;border:solid var(--tinta);border-width:0 2.5px 2.5px 0;transform:rotate(40deg)}
+.comanda .btn{width:100%;font-size:17px}
+.comanda.indico{outline:3px solid var(--sol);outline-offset:6px}
+.fita{position:absolute;top:-20px;right:18px;background:var(--sol);color:var(--tinta);font-weight:700;font-size:14px;padding:6px 14px;transform:rotate(3deg);box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.verba{margin:36px 0 0;max-width:62ch;color:#C9D6E0}
+.verba strong{color:var(--texto)}
+
+/* precisa */
+.precisa{background:var(--mare)}
+.lista-material{list-style:none;padding:0;margin:0;display:grid;gap:14px;max-width:680px}
+.lista-material li{display:grid;grid-template-columns:26px 1fr;gap:14px;align-items:start}
+.lista-material li::before{content:"";width:22px;height:22px;border:2px solid var(--suave);border-radius:5px;margin-top:2px}
+.lista-material small{display:block;color:var(--suave);font-size:15px}
+
+/* garantia */
+.garantia-caixa{border:3px solid var(--sol);border-radius:14px;padding:30px 24px;max-width:760px;position:relative}
+.garantia-caixa h2{color:var(--sol)}
+.garantia-caixa p{margin:0 0 14px;max-width:60ch}
+.garantia-caixa p:last-child{margin-bottom:0}
+.nao-garanto{margin-top:22px!important;padding-top:18px;border-top:1px solid var(--linha);color:#C9D6E0}
+
+/* dúvidas */
+.duvidas details{border-top:1px solid var(--linha);max-width:760px}
+.duvidas details:last-of-type{border-bottom:1px solid var(--linha)}
+.duvidas summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:700;font-size:18px;position:relative}
+.duvidas summary::-webkit-details-marker{display:none}
+.duvidas summary::after{content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;margin-top:-10px;border:solid var(--sol);border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .2s}
+.duvidas details[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
+.duvidas details p{margin:0 0 20px;color:#C9D6E0;max-width:62ch}
+
+/* final */
+.final{text-align:left;padding:72px 0 120px}
+.final h2{max-width:16ch}
+.rodape{border-top:1px solid var(--linha);padding:26px 0 110px;color:var(--suave);font-size:14px}
+.rodape p{margin:0 0 6px}
+
+/* barra fixa */
+.barra{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;transform:translateY(140%);transition:transform .25s ease}
+.barra.mostra{transform:none}
+.barra .btn{width:100%}
+@media (prefers-reduced-motion:reduce){.barra{transition:none}}
+
+.aviso{position:fixed;left:50%;bottom:92px;z-index:40;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--papel);color:var(--tinta);padding:12px 18px;border-radius:10px;font-size:15px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:opacity .2s,transform .2s;width:max-content;max-width:calc(100% - 32px)}
+.aviso.mostra{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:760px){
+  .pacotes-grade{grid-template-columns:repeat(3,1fr);gap:26px}
+  .comanda.indico{transform:translateY(-12px)}
+  .telas{gap:28px}
+}
+@media (min-width:960px){
+  .hero{padding:72px 0 88px}
+  .hero .wrap{grid-template-columns:1.15fr .85fr;align-items:center;gap:56px}
+  .barra{display:none}
+  .rodape{padding-bottom:30px}
+  .final{padding-bottom:88px}
+}
+@media (max-width:380px){
+  .btn-topo span{display:none}
+  .ponto{padding-left:40px}
+  .batida .quando{font-size:23px}
+  .carimbo{width:96px;height:96px;right:-6px}
+  .carimbo b{font-size:38px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="zap" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 8.23 8.24c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-1.98-1.22 7.5 7.5 0 0 1-1.37-1.71c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.42h-.47a.9.9 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z"/></symbol>
+  <symbol id="pino" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></symbol>
+</svg>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#topo" aria-label="Vitrine 24h, início"><span class="marca-selo" aria-hidden="true">24h</span>Vitrine 24h</a>
+    <a class="btn-topo" href="#" data-zap="geral"><svg width="18" height="18" aria-hidden="true"><use href="#zap"/></svg><span>Chamar</span></a>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <div>
+        <p class="onde"><svg aria-hidden="true"><use href="#pino"/></svg>Lauro de Freitas e Salvador</p>
+        <h1 id="h1">Página e anúncio do seu negócio no ar em 24 horas</h1>
+        <p class="sub">Pra quem tem loja ou presta serviço aqui e ainda vive do boca a boca. Você me manda fotos e preços pelo WhatsApp hoje. Amanhã, no mesmo horário, sua página está no ar e o anúncio, montado.</p>
+        <div class="acoes">
+          <a class="btn btn-zap" href="#" data-zap="geral" id="cta-hero"><svg aria-hidden="true"><use href="#zap"/></svg>Quero minha página no ar</a>
+          <a class="link-seco" href="#pacotes">Ver os preços</a>
+        </div>
+      </div>
+
+      <div class="ponto" role="group" aria-label="Exemplo de prazo">
+        <h2>Se você me mandar tudo agora:</h2>
+        <div class="batida">
+          <span class="quem">Você manda</span>
+          <span class="quando" id="h-entrada">hoje, 14:00</span>
+          <span class="oque">fotos, preços, endereço e o seu WhatsApp</span>
+        </div>
+        <div class="batida">
+          <span class="quem">Fica pronto</span>
+          <span class="quando" id="h-saida">amanhã, 14:00</span>
+          <span class="oque">página no ar e anúncio enviado pra Meta aprovar</span>
+        </div>
+        <p class="nota">O relógio começa quando chegam a lista toda e o sinal.</p>
+        <div class="carimbo anima" aria-hidden="true"><div><b>24h</b><span>no prazo</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="casos" aria-labelledby="t-casos">
+    <div class="wrap">
+      <h2 class="titulo" id="t-casos">Os dois primeiros foram de casa</h2>
+      <p class="intro">A oficina de envelopamento do meu pai, no Bairro da Paz, e a minha empresa de limpeza de piscinas, em Lauro. As duas páginas estão no ar e as duas já rodaram anúncio na Meta.</p>
+      <div class="telas">
+        <div class="tela">
+          <figure>
+            <div class="celular"><img src="img/zao-lopes.webp" width="500" height="900" alt="Página da Zão Lopes Envelopamentos aberta no celular, com o título Seu carro do seu jeito e o botão de orçamento no WhatsApp" loading="lazy" decoding="async"></div>
+            <figcaption><b>Zão Lopes Envelopamentos</b><span>Pintura e envelopamento, Salvador</span><br><a href="https://zaolopes.vercel.app" target="_blank" rel="noopener">Abrir a página</a></figcaption>
+          </figure>
+        </div>
+        <div class="tela">
+          <figure>
+            <div class="celular"><img src="img/vv-piscinas.webp" width="500" height="900" alt="Página da Vv.piscinas aberta no celular, com foto de piscina e o botão para agendar avaliação" loading="lazy" decoding="async"></div>
+            <figcaption><b>Vv.piscinas</b><span>Manutenção de piscinas, Lauro de Freitas</span><br><a href="https://vvpiscinas.lovable.app" target="_blank" rel="noopener">Abrir a página</a></figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="franco">Ainda não tenho depoimento de cliente de fora pra te mostrar. Por isso a garantia lá embaixo funciona do jeito que funciona: se eu atrasar, quem perde sou eu.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-passos">
+    <div class="wrap">
+      <h2 class="titulo" id="t-passos">Do primeiro oi até o anúncio</h2>
+      <p class="intro">Tudo acontece pelo WhatsApp. Você não precisa instalar nada nem aprender programa nenhum.</p>
+      <ol class="passos">
+        <li><h3>Você me chama e escolhe o pacote</h3><p>Me conta o que vende, onde fica e pra quem. Pego poucos pedidos por dia pra conseguir cumprir o prazo, então, se o dia estiver cheio, eu aviso antes e a gente marca pro seguinte.</p></li>
+        <li><h3>Manda o material e paga o sinal</h3><p>Fotos, preços, horário e endereço. Metade do valor no Pix. A partir daqui o relógio das 24 horas está valendo.</p></li>
+        <li><h3>Eu monto a página e o anúncio</h3><p>Escrevo o texto, trato as fotos, ligo o botão no seu WhatsApp e monto a campanha na página do seu negócio no Facebook e no Instagram.</p></li>
+        <li><h3>Você confere, aprova e paga o resto</h3><p>Recebe o link no WhatsApp. Se quiser mudar alguma coisa, eu ajusto. A outra metade só depois de você aprovar.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="pacotes" aria-labelledby="t-pacotes">
+    <div class="wrap">
+      <h2 class="titulo" id="t-pacotes">Três jeitos de começar</h2>
+      <p class="intro">Preço fechado, combinado antes. Nada de taxa que aparece depois.</p>
+
+      <div class="pacotes-grade">
+        <article class="comanda">
+          <h3>Só a página</h3>
+          <p class="pra-quem">Pra quem já tem cliente chegando e quer um link bonito pra mandar.</p>
+          <div class="preco"><span class="rs">R$</span><span class="valor">297</span><span class="cent">,99</span><span class="vez">pagamento<br>único</span></div>
+          <ul>
+            <li>Página feita pro celular, com suas fotos, serviços e preços</li>
+            <li>Botão que abre o seu WhatsApp com a mensagem já escrita</li>
+            <li>Endereço, horário e mapa</li>
+            <li>Link seunegocio.vercel.app, sem mensalidade de hospedagem</li>
+            <li>Uma rodada de ajustes</li>
+          </ul>
+          <a class="btn btn-zap" href="#" data-zap="pagina"><svg aria-hidden="true"><use href="#zap"/></svg>Quero só a página</a>
+        </article>
+
+        <article class="comanda indico">
+          <span class="fita">É o que eu indico</span>
+          <h3>Página + anúncio</h3>
+          <p class="pra-quem">Pra quem quer gente nova do bairro chamando no WhatsApp.</p>
+          <div class="preco"><span class="rs">R$</span><span class="valor">497</span><span class="cent">,99</span><span class="vez">pagamento<br>único</span></div>
+          <ul>
+            <li>Tudo do pacote Só a página</li>
+            <li>Campanha montada na página do seu negócio no Facebook e no Instagram</li>
+            <li>Anúncio mostrado pra quem mora ou passa perto de você</li>
+            <li>3 artes e 2 textos de anúncio</li>
+            <li>7 dias de acompanhamento, com ajuste quando algo não andar</li>
+            <li>No sétimo dia, um resumo no WhatsApp: quanto gastou e quantas conversas chegaram</li>
+          </ul>
+          <a class="btn btn-zap" href="#" data-zap="anuncio"><svg aria-hidden="true"><use href="#zap"/></svg>Quero página + anúncio</a>
+        </article>
+
+        <article class="comanda">
+          <h3>Mês inteiro</h3>
+          <p class="pra-quem">Pra quem quer o anúncio rodando sem ter que pensar nele.</p>
+          <div class="preco"><span class="rs">R$</span><span class="valor">797</span><span class="cent">,99</span><span class="vez">por mês</span></div>
+          <ul>
+            <li>Tudo do pacote Página + anúncio, já no primeiro mês</li>
+            <li>30 dias cuidando do anúncio</li>
+            <li>6 artes novas no mês, pra trocar quando o anúncio cansar</li>
+            <li>Mudanças na página sempre que precisar: preço, foto, promoção</li>
+            <li>Resumo toda semana no WhatsApp</li>
+            <li>Sem fidelidade: cancela quando quiser</li>
+          </ul>
+          <a class="btn btn-zap" href="#" data-zap="mes"><svg aria-hidden="true"><use href="#zap"/></svg>Quero o mês inteiro</a>
+        </article>
+      </div>
+
+      <p class="verba"><strong>O dinheiro do anúncio é separado e não passa por mim.</strong> Você paga direto pra Meta, no seu cartão, e escolhe quanto. Pra testar, R$ 10 por dia durante uma semana já mostra se o anúncio está trazendo conversa. Dá pra pausar quando quiser.</p>
+    </div>
+  </section>
+
+  <section class="precisa" aria-labelledby="t-precisa">
+    <div class="wrap">
+      <h2 class="titulo" id="t-precisa">O que eu preciso de você</h2>
+      <p class="intro">Quanto mais rápido isso chega, mais rápido o relógio começa.</p>
+      <ul class="lista-material">
+        <li><span>Nome do negócio e logo<small>Sem logo, eu uso o nome bem escrito. Fica bom do mesmo jeito.</small></span></li>
+        <li><span>De 5 a 15 fotos<small>Fachada, serviço pronto, produto, você trabalhando. Foto de celular serve, desde que esteja clara.</small></span></li>
+        <li><span>O que você vende ou faz<small>Com preço, se quiser mostrar. Se não, a página pede pra pessoa chamar e perguntar.</small></span></li>
+        <li><span>Endereço ou bairros que atende, e o horário</span></li>
+        <li><span>O número do WhatsApp que vai receber os clientes</span></li>
+        <li><span>Pro anúncio: a página do negócio no Facebook<small>Você me adiciona como parceiro e eu te mostro onde clicar. Se ainda não tiver página, a gente cria junto antes do relógio começar.</small></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-garantia">
+    <div class="wrap">
+      <div class="garantia-caixa">
+        <h2 class="titulo" id="t-garantia">Atrasou, eu devolvo o sinal</h2>
+        <p>Se a página não estiver no ar 24 horas depois que eu receber o material e o sinal, devolvo o sinal no Pix e entrego a página mesmo assim.</p>
+        <p>E a segunda metade você só paga depois de ver tudo pronto e aprovar.</p>
+        <p class="nao-garanto">O que eu não garanto é venda. Ninguém sério garante. O anúncio leva gente até a sua página e até o seu WhatsApp; a conversa e o fechamento continuam com você. Outra coisa fora do meu controle: a aprovação do anúncio é da Meta. Ela costuma revisar em até um dia, muitas vezes em minutos, mas esse tempo não entra no prazo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="duvidas" aria-labelledby="t-duvidas">
+    <div class="wrap">
+      <h2 class="titulo" id="t-duvidas">Perguntas que sempre aparecem</h2>
+      <details>
+        <summary>Quanto eu gasto com o anúncio, além do pacote?</summary>
+        <p>Você decide. O valor sai do seu cartão direto pra Meta. Pra começar, sugiro R$ 10 por dia durante sete dias, o que dá R$ 70. No resumo do sétimo dia você vê quantas pessoas chamaram e decide se aumenta, mantém ou para.</p>
+      </details>
+      <details>
+        <summary>Eu não tenho Facebook nem Instagram do negócio. Dá pra fazer?</summary>
+        <p>A página, sim, sem nada disso. Pro anúncio, a Meta exige uma página do negócio no Facebook. Se você não tiver, a gente cria junto numa chamada rápida, antes de o prazo começar.</p>
+      </details>
+      <details>
+        <summary>Como fica o endereço da página?</summary>
+        <p>Algo como nomedoseunegocio.vercel.app, que funciona bem e não tem custo pra você. Se quiser um endereço .com.br, você registra no seu nome (custa algumas dezenas de reais por ano) e eu ligo na página sem cobrar nada a mais.</p>
+      </details>
+      <details>
+        <summary>E se eu quiser mudar alguma coisa depois?</summary>
+        <p>Nos pacotes de pagamento único, a rodada de ajustes vale até sete dias depois da entrega. No Mês inteiro, mudança está incluída. Fora disso, a gente combina o valor antes de eu mexer.</p>
+      </details>
+      <details>
+        <summary>Como é o pagamento?</summary>
+        <p>Pix. Metade pra começar e metade quando você aprovar. No Mês inteiro, o Pix é uma vez por mês e você cancela quando quiser, sem multa.</p>
+      </details>
+      <details>
+        <summary>Você atende fora de Lauro e Salvador?</summary>
+        <p>Atendo, porque tudo é pelo WhatsApp. O foco é aqui porque eu conheço os bairros e consigo mirar o anúncio em quem realmente pode ir até você.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="t-final">
+    <div class="wrap">
+      <h2 class="titulo" id="t-final">Manda as fotos hoje. Amanhã seu negócio tem onde receber cliente.</h2>
+      <p class="intro">Me chama no WhatsApp, conta o que você faz e eu te digo qual pacote faz sentido. Se nenhum fizer, eu falo também.</p>
+      <a class="btn btn-zap" href="#" data-zap="geral"><svg aria-hidden="true"><use href="#zap"/></svg>Chamar no WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <p><b>Vitrine 24h</b>. Páginas e anúncios pra negócios de Lauro de Freitas e Salvador, Bahia.</p>
+    <p>Atendimento pelo WhatsApp.</p>
+  </div>
+</footer>
+
+<div class="barra" id="barra"><a class="btn btn-zap" href="#" data-zap="geral"><svg aria-hidden="true"><use href="#zap"/></svg>Chamar no WhatsApp</a></div>
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script>
+/* Coloque aqui o número do WhatsApp só com DDI + DDD + número, ex.: "5571999999999" */
+var WHATSAPP = "";
+
+(function(){
+  var textos = {
+    geral:   "Oi! Vi a página da Vitrine 24h e quero colocar meu negócio no ar.",
+    pagina:  "Oi! Quero o pacote Só a página (R$ 297,99) pro meu negócio.",
+    anuncio: "Oi! Quero o pacote Página + anúncio (R$ 497,99) pro meu negócio.",
+    mes:     "Oi! Quero o pacote Mês inteiro (R$ 797,99) pro meu negócio."
+  };
+  var numero = (WHATSAPP || "").replace(/\D/g, "");
+  var aviso = document.getElementById("aviso"), t;
+  document.querySelectorAll("[data-zap]").forEach(function(a){
+    var msg = textos[a.getAttribute("data-zap")] || textos.geral;
+    if (numero) {
+      a.href = "https://wa.me/" + numero + "?text=" + encodeURIComponent(msg);
+      a.target = "_blank"; a.rel = "noopener";
+    } else {
+      a.addEventListener("click", function(e){
+        e.preventDefault();
+        aviso.textContent = "O WhatsApp de atendimento entra aqui em breve.";
+        aviso.classList.add("mostra");
+        clearTimeout(t); t = setTimeout(function(){ aviso.classList.remove("mostra"); }, 2600);
+      });
+    }
+  });
+
+  try {
+    var hora = new Intl.DateTimeFormat("pt-BR", {timeZone:"America/Bahia", hour:"2-digit", minute:"2-digit"}).format(new Date());
+    document.getElementById("h-entrada").textContent = "hoje, " + hora;
+    document.getElementById("h-saida").textContent = "amanhã, " + hora;
+  } catch(e) {}
+
+  var barra = document.getElementById("barra"), cta = document.getElementById("cta-hero");
+  if ("IntersectionObserver" in window && barra && cta) {
+    new IntersectionObserver(function(es){
+      es.forEach(function(en){ barra.classList.toggle("mostra", !en.isIntersecting && en.boundingClientRect.top < 0); });
+    }).observe(cta);
+  }
+})();
+</script>
+</body>
+</html>
