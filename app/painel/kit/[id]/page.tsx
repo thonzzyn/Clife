@@ -152,7 +152,7 @@ export default async function KitPagina({ params }: { params: Promise<{ id: stri
                 <form action={trocarTema.bind(null, id)} className="campo" style={{ marginTop: 18 }}>
                   <label htmlFor="tema">Visual</label>
                   <div className="linha-acoes">
-                    <select id="tema" name="tema" defaultValue={salvo.tema} style={{ flex: 1, minWidth: 200 }}>
+                    <select id="tema" name="tema" defaultValue={salvo.tema} style={{ flex: 1, minWidth: 290 }}>
                       {Object.entries(TEMAS).map(([t, nome]) => (
                         <option key={t} value={t}>
                           {nome}

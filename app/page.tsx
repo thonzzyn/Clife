@@ -144,14 +144,16 @@ export default async function Inicio() {
         </section>
 
         <section className="bloco" aria-labelledby="duvidas">
-          <div className="largura perguntas">
+          <div className="largura">
             <h2 id="duvidas" className="cartaz">Perguntas</h2>
-            {PERGUNTAS.map((q) => (
-              <details key={q.p}>
-                <summary>{q.p}</summary>
-                <p>{q.r}</p>
-              </details>
-            ))}
+            <div className="perguntas">
+              {PERGUNTAS.map((q) => (
+                <details key={q.p}>
+                  <summary>{q.p}</summary>
+                  <p>{q.r}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
 

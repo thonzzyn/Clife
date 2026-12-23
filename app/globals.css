@@ -119,8 +119,8 @@ img { max-width: 100%; height: auto; }
 
 /* ---------- Página inicial ---------- */
 .faixa-cartolina { background: var(--cartolina); }
-.heroi { display: grid; gap: 40px; padding: 56px 0 64px; align-items: center; }
-@media (min-width: 900px) { .heroi { grid-template-columns: 1.25fr 0.75fr; padding: 76px 0 84px; } }
+.heroi { display: grid; gap: 40px; padding-block: 56px 64px; align-items: center; }
+@media (min-width: 900px) { .heroi { grid-template-columns: 1.25fr 0.75fr; padding-block: 76px 84px; } }
 .heroi h1 { font-size: clamp(3rem, 9vw, 5.6rem); }
 .heroi .apoio { font-size: 1.18rem; max-width: 34em; margin: 22px 0 28px; color: #22307f; }
 .heroi .miuda { font-size: 0.95rem; margin-top: 14px; color: #33408c; }
@@ -191,7 +191,7 @@ img { max-width: 100%; height: auto; }
 .perguntas details[open] summary::after { content: "–"; }
 .perguntas p { margin: 10px 0 0; color: var(--grafite); }
 
-.final { text-align: left; padding: 70px 0 80px; }
+.final { text-align: left; padding-block: 70px 80px; }
 .final h2 { font-size: clamp(2.4rem, 6vw, 3.8rem); max-width: 14em; }
 .texto-legal { max-width: 760px; }
 .texto-legal h2 { font-size: 1.3rem; margin-top: 30px; }
