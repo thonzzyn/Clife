@@ -43,6 +43,7 @@ img{max-width:100%;display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--sol);outline-offset:3px;border-radius:6px}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+main{overflow-x:clip}
 
 /* topo */
 .topo{position:sticky;top:0;z-index:20;background:rgba(14,36,54,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
@@ -68,7 +69,7 @@ h1{font-family:var(--display);font-weight:900;font-size:clamp(3rem,12.5vw,5.9rem
 .acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
 
 /* cartão de ponto */
-.ponto{position:relative;background:var(--papel);color:var(--tinta);border-radius:6px;padding:22px 22px 20px 46px;box-shadow:0 22px 40px -18px rgba(0,0,0,.55);max-width:470px;transform:rotate(-1.2deg)}
+.ponto{position:relative;background:var(--papel);color:var(--tinta);border-radius:6px;padding:22px 22px 26px 46px;margin-bottom:28px;box-shadow:0 22px 40px -18px rgba(0,0,0,.55);max-width:470px;transform:rotate(-1.2deg)}
 .ponto::before{content:"";position:absolute;left:14px;top:16px;bottom:16px;width:12px;background:radial-gradient(circle at 6px 6px,var(--noite) 5px,transparent 5.5px) 0 0/12px 30px repeat-y}
 .ponto h2{font-family:var(--corpo);font-size:15px;font-weight:700;margin:0 0 12px;color:var(--tinta-suave)}
 .batida{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:12px 0;border-top:1.5px dashed #BDB3A0}
@@ -76,8 +77,8 @@ h1{font-family:var(--display);font-weight:900;font-size:clamp(3rem,12.5vw,5.9rem
 .batida .quando{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.05;white-space:nowrap}
 .batida .quem{font-size:13px;font-weight:700;color:var(--tinta-suave);grid-column:1/-1;margin-bottom:-2px}
 .batida .oque{font-size:15px;line-height:1.35;align-self:center}
-.ponto .nota{font-size:13px;color:var(--tinta-suave);margin:12px 0 0;max-width:30ch}
-.carimbo{position:absolute;right:-10px;bottom:-26px;width:112px;height:112px;border-radius:50%;border:4px solid var(--sol);color:var(--sol);display:grid;place-items:center;text-align:center;transform:rotate(-14deg);background:var(--noite);box-shadow:0 0 0 6px var(--noite)}
+.ponto .nota{font-size:13px;color:var(--tinta-suave);margin:12px 0 0;max-width:26ch}
+.carimbo{position:absolute;right:12px;bottom:-34px;width:112px;height:112px;border-radius:50%;border:4px solid var(--sol);color:var(--sol);display:grid;place-items:center;text-align:center;transform:rotate(-14deg);background:var(--noite);box-shadow:0 0 0 6px var(--noite)}
 .carimbo b{display:block;font-family:var(--display);font-weight:900;font-size:44px;line-height:.85}
 .carimbo span{display:block;font-size:12px;font-weight:700;margin-top:2px}
 @keyframes bate{0%{transform:rotate(-14deg) scale(1.6);opacity:0}60%{transform:rotate(-14deg) scale(.94);opacity:1}100%{transform:rotate(-14deg) scale(1)}}
@@ -119,7 +120,7 @@ h2.titulo{font-family:var(--display);font-weight:900;font-size:clamp(2.3rem,8.5v
 .preco .rs{font-weight:700;font-size:18px}
 .preco .valor{font-family:var(--display);font-weight:900;font-size:58px;line-height:.85;letter-spacing:-.01em}
 .preco .cent{font-family:var(--display);font-weight:800;font-size:28px;align-self:flex-start}
-.preco .vez{font-size:14px;color:var(--tinta-suave);margin-left:auto;text-align:right;line-height:1.2}
+.preco .vez{font-size:14px;color:var(--tinta-suave);margin-left:auto;text-align:right;line-height:1.2;align-self:center}
 .comanda ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
 .comanda li{position:relative;padding-left:28px;font-size:16px;line-height:1.4}
 .comanda li::before{content:"";position:absolute;left:2px;top:4px;width:15px;height:15px;border:2px solid var(--tinta);border-radius:3px}
@@ -184,7 +185,7 @@ h2.titulo{font-family:var(--display);font-weight:900;font-size:clamp(2.3rem,8.5v
   .btn-topo span{display:none}
   .ponto{padding-left:40px}
   .batida .quando{font-size:23px}
-  .carimbo{width:96px;height:96px;right:-6px}
+  .carimbo{width:96px;height:96px;right:8px}
   .carimbo b{font-size:38px}
 }
 </style>
