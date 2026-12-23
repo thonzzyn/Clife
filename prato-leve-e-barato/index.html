@@ -194,12 +194,15 @@ var CHECKOUT_URL = "https://go.perfectpay.com.br/PPU38CQILPM";
 var CHECKOUT_CHEIO_URL = "";
 var PROMO = {v:26.99,t:"26,99"}, CHEIO = {v:57.99,t:"57,99"};
 var preco = PROMO, url = CHECKOUT_URL;
-var timerOn = /^https:/.test(CHECKOUT_URL);
+/* 23/12: relógio só liga quando existir o checkout de preço cheio. Sem ele, o botão sumia pra quem voltava depois de 15 min. */
+var timerOn = /^https:/.test(CHECKOUT_URL) && /^https:/.test(CHECKOUT_CHEIO_URL);
 var temCheio = /^https:/.test(CHECKOUT_CHEIO_URL);
 function fmt(t,k){var a=t.split(',');if(k==='sticker')return 'R$'+a[0]+'<span style="font-size:.6em">,'+a[1]+'</span>';if(k==='grande')return '<small>R$</small>'+a[0]+'<span>,'+a[1]+'</span>';return t;}
 function aplicar(){document.querySelectorAll('[data-preco]').forEach(function(e){e.innerHTML=fmt(preco.t,e.getAttribute('data-preco'));});
  document.querySelectorAll('[data-de]').forEach(function(e){e.hidden=(preco===CHEIO);});
- document.querySelectorAll('.js-buy').forEach(function(a){if(/^https:/.test(url))a.href=url;});}
+ document.querySelectorAll('.js-buy').forEach(function(a){if(/^https:/.test(url))a.href=comQuery(url);});}
+/* repassa utm e fbclid do anúncio pro checkout, pra venda ser atribuída ao anúncio */
+function comQuery(u){var q=location.search.replace(/^\?/,'');if(!q)return u;return u+(u.indexOf('?')<0?'?':'&')+q;}
 if(timerOn){var K='oferta-prato-leve-e-barato',fim=0;try{fim=+localStorage.getItem(K)||0;if(!fim){fim=Date.now()+15*60*1000;localStorage.setItem(K,fim);}}catch(e){fim=Date.now()+15*60*1000;}
  var bar=document.getElementById('timer'),tx=document.getElementById('timer-txt');bar.hidden=false;
  var encerrar=function(){

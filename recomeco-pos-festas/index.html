@@ -116,7 +116,7 @@ footer{background:var(--bg);color:var(--fg);opacity:.95;text-align:center;font-s
 
 <section>
   <div class="wrap">
-    <div class="center reveal"><span class="eyebrow">O método</span><h2>Os 4 pilares do <em>recomeço</em></h2><p style="max-width:720px;margin:0 auto;font-size:18.5px;opacity:.85">Pequenas missões diárias que se somam até a rotina inteira voltar.</p></div>
+    <div class="center reveal"><span class="eyebrow">O método</span><h2>Os pilares do <em>recomeço</em></h2><p style="max-width:720px;margin:0 auto;font-size:18.5px;opacity:.85">Pequenas missões diárias que se somam até a rotina inteira voltar.</p></div>
     <div class="m-grid"><div class="mc reveal"><span class="n">1</span><h3>Água e sono primeiro</h3><p>São os pilares mais fáceis e os que mais mudam a disposição e a fome nos dias seguintes.</p></div><div class="mc reveal"><span class="n">2</span><h3>Prato normal, sem compensação</h3><p>Comida de verdade em porções normais. Ficar sem comer para pagar o exagero só piora.</p></div><div class="mc reveal"><span class="n">3</span><h3>Movimento pequeno e diário</h3><p>De 10 a 20 minutos por dia, com circuito em casa para dias de chuva ou sem tempo.</p></div></div>
   </div>
 </section>
@@ -194,12 +194,15 @@ var CHECKOUT_URL = "https://go.perfectpay.com.br/PPU38CQILP5";
 var CHECKOUT_CHEIO_URL = "";
 var PROMO = {v:16.99,t:"16,99"}, CHEIO = {v:37.99,t:"37,99"};
 var preco = PROMO, url = CHECKOUT_URL;
-var timerOn = /^https:/.test(CHECKOUT_URL);
+/* 23/12: relógio só liga quando existir o checkout de preço cheio. Sem ele, o botão sumia pra quem voltava depois de 15 min. */
+var timerOn = /^https:/.test(CHECKOUT_URL) && /^https:/.test(CHECKOUT_CHEIO_URL);
 var temCheio = /^https:/.test(CHECKOUT_CHEIO_URL);
 function fmt(t,k){var a=t.split(',');if(k==='sticker')return 'R$'+a[0]+'<span style="font-size:.6em">,'+a[1]+'</span>';if(k==='grande')return '<small>R$</small>'+a[0]+'<span>,'+a[1]+'</span>';return t;}
 function aplicar(){document.querySelectorAll('[data-preco]').forEach(function(e){e.innerHTML=fmt(preco.t,e.getAttribute('data-preco'));});
  document.querySelectorAll('[data-de]').forEach(function(e){e.hidden=(preco===CHEIO);});
- document.querySelectorAll('.js-buy').forEach(function(a){if(/^https:/.test(url))a.href=url;});}
+ document.querySelectorAll('.js-buy').forEach(function(a){if(/^https:/.test(url))a.href=comQuery(url);});}
+/* repassa utm e fbclid do anúncio pro checkout, pra venda ser atribuída ao anúncio */
+function comQuery(u){var q=location.search.replace(/^\?/,'');if(!q)return u;return u+(u.indexOf('?')<0?'?':'&')+q;}
 if(timerOn){var K='oferta-recomeco-pos-festas',fim=0;try{fim=+localStorage.getItem(K)||0;if(!fim){fim=Date.now()+15*60*1000;localStorage.setItem(K,fim);}}catch(e){fim=Date.now()+15*60*1000;}
  var bar=document.getElementById('timer'),tx=document.getElementById('timer-txt');bar.hidden=false;
  var encerrar=function(){
