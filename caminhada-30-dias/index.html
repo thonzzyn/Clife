@@ -66,7 +66,7 @@ ul.ok svg{width:24px;height:24px;flex:none;color:var(--bg);background:var(--acc)
 .x{flex:none;width:24px;height:24px;border-radius:50%;background:#FFE3DC;color:var(--pop);display:grid;place-items:center;font-weight:900;font-size:13px;margin-top:1px}
 .offer{max-width:560px;margin:36px auto 0;background:#fff;border-radius:30px;padding:38px 34px;text-align:center;box-shadow:0 30px 80px -30px rgba(0,0,0,.35);border:2px solid var(--acc);color:var(--ink)}
 .offer ul.ok{text-align:left;margin:22px 0 26px} .offer ul.ok li{font-size:16px}
-.de{text-decoration:line-through;opacity:.55;font-weight:700} .lanc{opacity:.75;font-weight:700;font-size:15px}
+.de{text-decoration:line-through;opacity:.55;font-weight:700} .fim-oferta{font-weight:800;font-size:16px;line-height:1.35;text-align:center;padding:14px 18px;border-radius:14px;border:2px dashed currentColor;opacity:.85;margin:0}
 .price{font-weight:900;font-size:76px;letter-spacing:-.05em;line-height:1;margin:6px 0} .price small{font-size:28px;vertical-align:top;margin-right:4px} .price span{font-size:38px}
 .price-note{font-weight:700;opacity:.7;margin-bottom:22px}
 .secure{font-size:13.5px;opacity:.7;margin-top:16px}
@@ -149,7 +149,7 @@ footer{background:var(--bg);color:var(--fg);opacity:.95;text-align:center;font-s
   <div class="wrap center">
     <div class="reveal"><span class="eyebrow" style="color:var(--acc)">Oferta de lançamento</span><h2>Seu plano completo por menos que <em>um mês de academia</em></h2></div>
     <div class="offer reveal">
-      <div class="lanc">A partir de 01/01: R$ 47,99</div>
+      
       <div class="price" data-preco="grande"><small>R$</small>19<span>,99</span></div>
       <div class="price-note">pagamento único · acesso para sempre</div>
       <ul class="ok"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg><span><b>Plano de 30 dias</b> dia a dia, de 10 a 35 minutos, com descanso no lugar certo</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg><span><b>4 caminhadas guiadas</b> minuto a minuto, uma para cada semana</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg><span><b>Guia de postura, aquecimento e alongamento</b> para não travar no dia seguinte</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg><span><b>Plano B</b> para chuva, falta de tempo e dia ruim (caminhada dentro de casa)</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg><span><b>Planner de 30 dias</b> e diário semanal para imprimir e marcar</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg><span><b>10 ajustes simples no prato</b> que ajudam, sem dieta e sem cortar tudo</span></li></ul>
@@ -187,27 +187,27 @@ footer{background:var(--bg);color:var(--fg);opacity:.95;text-align:center;font-s
 <div class="mbar"><div class="p">R$ <span data-preco="texto">19,99</span><small>pagamento único</small></div><a class="btn js-buy" href="https://go.perfectpay.com.br/PPU38CQILPN">Quero o plano</a></div>
 
 <script>
-/* TROCAR: CHECKOUT_URL = checkout do preço promocional (R$ 19,99).
-   CHECKOUT_CHEIO_URL = checkout do preço cheio (R$ 47,99). O relógio de 15 minutos só aparece quando os DOIS forem links https.
-   Quando o relógio zera, a página passa a mostrar o preço cheio e o botão leva ao checkout cheio, para aquele visitante. */
+/* CHECKOUT_URL = checkout promocional. Cada pessoa tem 15 minutos, contados da primeira visita e salvos no navegador.
+   CHECKOUT_CHEIO_URL = checkout de preço cheio (R$ 47,99). Enquanto estiver vazio, quando os 15 minutos acabam o botão some e aparece o aviso de fim.
+   Quando tiver o link cheio, cole aqui: depois dos 15 minutos a página passa a mostrar R$ 47,99 e o botão leva a esse checkout. */
 var CHECKOUT_URL = "https://go.perfectpay.com.br/PPU38CQILPN";
 var CHECKOUT_CHEIO_URL = "";
 var PROMO = {v:19.99,t:"19,99"}, CHEIO = {v:47.99,t:"47,99"};
 var preco = PROMO, url = CHECKOUT_URL;
-var timerOn = /^https:/.test(CHECKOUT_URL) && /^https:/.test(CHECKOUT_CHEIO_URL);
+var timerOn = /^https:/.test(CHECKOUT_URL);
+var temCheio = /^https:/.test(CHECKOUT_CHEIO_URL);
 function fmt(t,k){var a=t.split(',');if(k==='sticker')return 'R$'+a[0]+'<span style="font-size:.6em">,'+a[1]+'</span>';if(k==='grande')return '<small>R$</small>'+a[0]+'<span>,'+a[1]+'</span>';return t;}
 function aplicar(){document.querySelectorAll('[data-preco]').forEach(function(e){e.innerHTML=fmt(preco.t,e.getAttribute('data-preco'));});
  document.querySelectorAll('[data-de]').forEach(function(e){e.hidden=(preco===CHEIO);});
- document.querySelectorAll('.js-buy').forEach(function(a){if(a.getAttribute('href')!=='#oferta'||/^https:/.test(url))a.href=url;});}
+ document.querySelectorAll('.js-buy').forEach(function(a){if(/^https:/.test(url))a.href=url;});}
 if(timerOn){var K='oferta-caminhada-30-dias',fim=0;try{fim=+localStorage.getItem(K)||0;if(!fim){fim=Date.now()+15*60*1000;localStorage.setItem(K,fim);}}catch(e){fim=Date.now()+15*60*1000;}
  var bar=document.getElementById('timer'),tx=document.getElementById('timer-txt');bar.hidden=false;
- (function tick(){var r=fim-Date.now();if(r<=0){preco=CHEIO;url=CHECKOUT_CHEIO_URL;aplicar();tx.innerHTML='A oferta de 15 minutos acabou. Preço atual: R$ '+CHEIO.t;return;}
-  var m=Math.floor(r/60000),s=Math.floor(r%60000/1000);tx.innerHTML='Oferta de R$ '+PROMO.t+' para você termina em <b>'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s+'</b>';setTimeout(tick,1000);})();}
-(function(){if(timerOn)return;var fimL=Date.parse('2026-12-31T23:59:59-03:00'),bar=document.getElementById('timer'),tx=document.getElementById('timer-txt');if(!bar||!tx)return;bar.hidden=false;
- function p(n){return (n<10?'0':'')+n;}
- (function t(){var r=fimL-Date.now();if(r<=0){tx.innerHTML='Preço de lançamento encerrado';document.querySelectorAll('.lanc').forEach(function(e){e.hidden=true;});return;}
-  var d=Math.floor(r/864e5),h=Math.floor(r%864e5/36e5),m=Math.floor(r%36e5/6e4),s=Math.floor(r%6e4/1e3);
-  tx.innerHTML='Preço de lançamento até 31/12: faltam <b>'+d+'d '+p(h)+'h '+p(m)+'m '+p(s)+'s</b>';setTimeout(t,1000);})();})();
+ var encerrar=function(){
+  if(temCheio){preco=CHEIO;url=CHECKOUT_CHEIO_URL;aplicar();tx.innerHTML='Sua oferta exclusiva de 15 minutos terminou. Preço atual: R$ '+CHEIO.t;return;}
+  document.querySelectorAll('.js-buy').forEach(function(a){var p=document.createElement('p');p.className='fim-oferta';p.textContent='Sua oferta exclusiva de 15 minutos terminou';a.parentNode.replaceChild(p,a);});
+  tx.innerHTML='Sua oferta exclusiva de 15 minutos terminou';};
+ (function tick(){var r=fim-Date.now();if(r<=0){encerrar();return;}
+  var m=Math.floor(r/60000),s=Math.floor(r%60000/1000);tx.innerHTML='Oferta exclusiva: termina em <b>'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s+'</b>';setTimeout(tick,1000);})();}
 aplicar();
 document.querySelectorAll('.js-buy').forEach(function(a){a.addEventListener('click',function(){if(window.fbq&&a.href.indexOf('http')===0)fbq('track','InitiateCheckout',{content_name:"Caminhada 30 Dias",currency:'BRL',value:preco.v});});});
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});}else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});}
