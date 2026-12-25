@@ -1,0 +1,113 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Gabarito';
+  src: url('./fontes/gabarito-pt.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mansalva';
+  src: url('./fontes/mansalva-pt.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Gabarito', ui-rounded, 'Segoe UI', system-ui, sans-serif;
+  --font-caneta: 'Mansalva', 'Segoe Print', 'Bradley Hand', cursive;
+
+  --color-obsidiana: #090d16;
+  --color-marinho: #111827;
+  --color-ardosia: #1b2536;
+  --color-risca: #2b384d;
+  --color-nevoa: #a3b0c2;
+  --color-gelo: #f8fafc;
+  --color-linha: #dbe2eb;
+  --color-grafite: #475569;
+
+  --color-verde: #10b981;
+  --color-menta: #34d399;
+  --color-mata: #047857;
+  --color-folha: #d1fae5;
+  --color-ambar: #f59e0b;
+  --color-carmim: #ef4444;
+  --color-rubro: #b91c1c;
+  --color-rosado: #fee2e2;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-gelo);
+    color: var(--color-marinho);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.45;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  svg text { user-select: none; }
+  :focus-visible { outline: 3px solid var(--color-verde); outline-offset: 3px; }
+}
+
+/* ---------------------------------------------------------- ilustrações */
+@layer components {
+  .estado { opacity: 0; transition: opacity .3s ease; }
+  .estado.aceso { opacity: 1; }
+  .muda { transition: fill .3s ease, opacity .3s ease; }
+  .ponteiro { transition: transform .7s cubic-bezier(.2, 1.4, .4, 1); }
+  .cursor { animation: piscar 1.1s steps(1) infinite; }
+}
+@keyframes piscar { 50% { opacity: 0; } }
+
+@layer components {
+  /* texto que surge como se fosse escrito na hora */
+  .escrita { display: inline-block; animation: escrever .55s ease-out both; }
+}
+@keyframes escrever {
+  from { clip-path: inset(-20% 100% -20% 0); }
+  to { clip-path: inset(-20% -4% -20% 0); }
+}
+
+@layer components {
+  /* anotações do RH: só a folha da frente é riscada */
+  .risca { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .anotado .risca { stroke-dashoffset: 1; transition: stroke-dashoffset .01s; }
+  .anotado.aceso .risca { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease-out calc(var(--ordem) * .18s + .15s); }
+  .medidor { transition: stroke-dashoffset .8s cubic-bezier(.2, .8, .3, 1), stroke .3s ease; }
+}
+
+@layer components {
+  .barra { transform-box: fill-box; transform-origin: 0 50%; transition: transform .6s cubic-bezier(.2, .8, .3, 1), fill .3s ease; }
+  .escrito { animation: escrever .5s ease-out calc(var(--ordem) * .3s + .1s) both; }
+  .entra { animation: entrar .25s ease-out .55s both; }
+}
+@keyframes entrar { from { opacity: 0; } }
+
+/* ------------------------------------------------------ janelas e abertura */
+.travada { overflow: hidden; scrollbar-gutter: stable; background: var(--color-obsidiana); }
+.janela[open] { animation: subir .22s ease-out; }
+.janela[open]::backdrop { animation: entrar .2s ease-out; }
+@keyframes subir { from { opacity: 0; transform: translateY(28px); } }
+
+@layer components {
+  /* na abertura: o RH chama, o currículo passa no filtro e o relógio fecha */
+  .abertura .carimbo { animation: carimbar .32s cubic-bezier(.3, 0, .2, 1) .55s backwards; }
+  .abertura .aviso { animation: descer .45s cubic-bezier(.2, 1.1, .4, 1) 1.05s backwards; }
+  .abertura .anel { stroke-dasharray: 1; animation: fechar 1.1s ease-out .4s backwards; }
+}
+@keyframes carimbar { from { opacity: 0; scale: 1.7; } }
+@keyframes descer { from { opacity: 0; transform: translateY(-46px); } }
+@keyframes fechar { from { stroke-dashoffset: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after, ::backdrop { animation: none !important; transition: none !important; }
+}
