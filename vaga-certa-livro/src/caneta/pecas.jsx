@@ -185,9 +185,9 @@ export const Ima = ({ x, y, r = 9, cor = COR.vermelho }) => (
   </g>
 );
 
-export const Fita = ({ x, y, w = 58, h = 17, giro: g = -4, cor = '#FDE68A' }) => (
+export const Fita = ({ x, y, w = 58, h = 17, giro: g = -4, cor = '#FDE68A', op = 0.82 }) => (
   <g transform={`rotate(${g} ${x + w / 2} ${y + h / 2})`}>
-    <path d={`M${x} ${y}h${w}l-2.5 ${h * 0.25} 2.5 ${h * 0.25} -2.5 ${h * 0.25} 2.5 ${h * 0.25}h-${w}l2.5 -${h * 0.25} -2.5 -${h * 0.25} 2.5 -${h * 0.25}z`} fill={cor} opacity=".82" />
+    <path d={`M${x} ${y}h${w}l-2.5 ${h * 0.25} 2.5 ${h * 0.25} -2.5 ${h * 0.25} 2.5 ${h * 0.25}h-${w}l2.5 -${h * 0.25} -2.5 -${h * 0.25} 2.5 -${h * 0.25}z`} fill={cor} opacity={op} />
     <path d={`M${x + 5} ${y + h * 0.3}h${w - 10}`} stroke="#fff" strokeWidth="1.2" opacity=".5" />
   </g>
 );

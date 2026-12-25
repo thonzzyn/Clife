@@ -32,7 +32,7 @@ function Quadros({ plano, n, todas, prontas, abrir }) {
     <div key={k} className="quadro" data-ativo={todas || k === n || undefined}>
       {(prontas || k === n) && (
         <Prancha n={k} total={total} titulo={titulo} fundo={fundo} plano={PLANOS[plano].nome}>
-          <Desenho tem={tem} total={total} plano={PLANOS[plano].capa} />
+          <Desenho tem={tem} total={total} plano={PLANOS[plano].capa} premium={plano === 'premium'} />
         </Prancha>
       )}
       {todas && <button type="button" className="abrir" onClick={() => abrir(k)}><span>{`Abrir prancha ${dois(k)}: ${titulo}`}</span></button>}

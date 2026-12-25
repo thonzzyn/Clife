@@ -1,9 +1,9 @@
 /* Tudo o que você pode querer mudar sem mexer nos desenhos. */
 
-/* Pranchas que só entram no Plano Premium, sempre as últimas do livro. Para deixar
-   canais (8) e scripts (9) só no Premium, use [8, 9, 10, 11, 12]. A capa, o total e
-   os PDFs se ajustam sozinhos. */
-export const PAGINAS_PREMIUM = [10, 11, 12];
+/* Pranchas que só entram no Plano Premium, sempre as últimas do livro. Para devolver
+   canais (8) e scripts (9) ao Básico, use [10, 11, 12]. As capas, o total e os PDFs
+   se ajustam sozinhos. */
+export const PAGINAS_PREMIUM = [8, 9, 10, 11, 12];
 
 export const ROTULO_EDICAO = 'Edição Janeiro 2027';
 export const GARANTIA_DIAS = 7;

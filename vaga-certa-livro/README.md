@@ -4,7 +4,7 @@ O produto digital da Vaga Certa: 12 pranchas A4 desenhadas como quadro branco, c
 
 | Plano | Pranchas | PDF gerado por `npm run pdf` |
 | --- | --- | --- |
-| Básico | 1 a 9 | `pdf/Vaga-Certa-Plano-Basico.pdf` |
+| Básico | 1 a 7 | `pdf/Vaga-Certa-Plano-Basico.pdf` |
 | Premium + Bônus | 1 a 12 | `pdf/Vaga-Certa-Plano-Premium.pdf` |
 
 Para o cliente, mande o PDF do plano que ele comprou. A página de edição mostra os dois planos, então não serve como entrega.
@@ -25,6 +25,7 @@ Sem o Playwright, abra `dist/vaga-certa-livro.html` no navegador, escolha o plan
 - `src/config.js`: quais pranchas são do Premium, nome da edição, prazo de garantia e mês em que as leis foram conferidas.
 - `src/conteudo.js`: as 15 respostas. O que fica entre `[[ ]]` sai em azul e sublinhado: é o trecho que o leitor troca.
 - `src/pranchas/P01.jsx` a `P12.jsx`: uma prancha por arquivo.
+- `src/capas/`: a capa de cada plano. O Básico tem a sua e o Premium tem a dele.
 - `src/caneta/`: o traço à mão, as caixas, as setas e os personagens.
 
 Depois de mudar um texto, rode `npm run pdf` e olhe a prancha: o texto quebra linha sozinho, mas a caixa em volta tem altura fixa.
