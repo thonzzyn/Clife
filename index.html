@@ -468,7 +468,7 @@ comparação e curiosidade.
 <div class="sticky" id="sticky"><div class="p">A partir de R$ 27,99<small>3 planos · 7 dias de garantia</small></div><a class="btn" href="#planos">Ver planos</a></div>
 
 <script defer>
-const CHECKOUT = { bronze: "", ouro: "", diamante: "" }; // colar aqui os links da Perfect Pay
+const CHECKOUT = { bronze: "https://pay.cakto.com.br/333qmsh_1586128", ouro: "https://pay.cakto.com.br/37nfnxo_1586131", diamante: "https://pay.cakto.com.br/36ai5vg_1586132" }; // checkouts da Cakto
 document.querySelectorAll('[data-buy]').forEach(a => a.setAttribute('href', CHECKOUT[a.dataset.buy] || "#planos"));
 const st = document.getElementById('sticky');
 const heroEnd = document.querySelector('.hero');
